@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABC여행사 | 여행의 시작</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Pretendard,Arial,sans-serif;
+    color:#333;
+    background:white;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+    font:inherit;
+}
+
+.top{
+    background:#75679a;
+    color:white;
+    text-align:center;
+    padding:9px;
+    font-size:13px;
+}
+
+header{
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 10px #00000010;
+}
+
+.navbar{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:900;
+    color:#7255a5;
+    white-space:nowrap;
+}
+
+.logo span{
+    color:#f59d35;
+}
+
+nav{
+    display:flex;
+    gap:32px;
+    align-items:center;
+}
+
+nav a,nav button{
+    font-size:15px;
+    font-weight:600;
+    background:none;
+    color:#333;
+    white-space:nowrap;
+}
+
+nav a:hover,nav button:hover{
+    color:#8461bd;
+}
+
+.hero{
+    position:relative;
+    height:530px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    background:#78c9ec;
+}
+
+.hero-bg{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    transition:opacity .5s;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        90deg,#10264666,#10264630,#10264660
+    );
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    color:white;
+    padding:20px;
+}
+
+.badge{
+    display:inline-block;
+    background:#38b9d8;
+    padding:12px 32px;
+    border-radius:40px;
+    font-size:19px;
+    font-weight:bold;
+}
+
+.hero h1{
+    font-size:clamp(42px,7vw,88px);
+    margin:20px 0;
+    letter-spacing:-2px;
+    text-shadow:0 3px 15px #0004;
+}
+
+.hero p{
+    font-size:23px;
+    margin-bottom:35px;
+    text-shadow:0 2px 5px #0008;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+}
+
+.purple,.orange{
+    display:inline-block;
+    color:white;
+    padding:16px 32px;
+    border-radius:7px;
+    font-size:16px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.purple{
+    background:#7555ac;
+}
+
+.orange{
+    background:#f39a36;
+}
+
+.purple:hover,.orange:hover{
+    transform:translateY(-4px);
+    filter:brightness(1.08);
+}
+
+.arrow{
+    position:absolute;
+    top:45%;
+    z-index:3;
+    background:#f6bc25;
+    color:white;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    font-size:30px;
+}
+
+.left{
+    left:5%;
+}
+
+.right{
+    right:5%;
+}
+
+.dots{
+    position:absolute;
+    bottom:65px;
+    display:flex;
+    gap:10px;
+    z-index:5;
+}
+
+.dots button{
+    width:11px;
+    height:11px;
+    background:white;
+    border-radius:50%;
+}
+
+.dots .active{
+    background:#ffb229;
+}
+
+.search-box{
+    position:relative;
+    z-index:6;
+    max-width:850px;
+    margin:-38px auto 0;
+    background:white;
+    padding:22px;
+    display:flex;
+    gap:12px;
+    box-shadow:0 10px 35px #0002;
+    border-radius:18px;
+}
+
+.search-box input{
+    flex:1;
+    min-width:0;
+    padding:15px;
+    font-size:16px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+}
+
+.search-box input:focus{
+    border-color:#7555ac;
+}
+
+.search-box button{
+    background:#7555ac;
+    color:white;
+    padding:15px 30px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+section{
+    scroll-margin-top:110px;
+}
+
+.container{
+    max-width:1150px;
+    margin:auto;
+    padding:75px 25px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title h2{
+    font-size:34px;
+    margin-bottom:14px;
+    color:#333;
+}
+
+.section-title h2 span{
+    color:#805bb1;
+}
+
+.section-title p{
+    color:#888;
+    font-size:16px;
+    line-height:1.7;
+}
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+}
+
+.category{
+    text-align:center;
+    background:none;
+    color:#333;
+}
+
+.category img{
+    width:135px;
+    height:135px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid #f2eef9;
+    transition:.3s;
+}
+
+.category:hover img{
+    transform:scale(1.08);
+    border-color:#f4a64b;
+}
+
+.category p{
+    margin-top:16px;
+    font-size:17px;
+    font-weight:700;
+}
+
+.packages{
+    background:#f7f6fb;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 5px 20px #0000000d;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 12px 28px #0002;
+}
+
+.card-image{
+    position:relative;
+    height:220px;
+    overflow:hidden;
+    background:#c3e4ed;
+}
+
+.card-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.card:hover img{
+    transform:scale(1.08);
+}
+
+.tag{
+    position:absolute;
+    top:15px;
+    left:15px;
+    padding:7px 13px;
+    background:#7958ad;
+    border-radius:20px;
+    font-size:12px;
+    color:white;
+}
+
+.card-body{
+    padding:23px;
+}
+
+.country{
+    color:#8463b3;
+    font-size:14px;
+    font-weight:700;
+}
+
+.card h3{
+    font-size:21px;
+    margin:10px 0;
+}
+
+.desc{
+    color:#888;
+    font-size:14px;
+    line-height:1.6;
+    min-height:45px;
+}
+
+.price{
+    color:#ed882b;
+    font-size:24px;
+    font-weight:800;
+    margin:18px 0;
+}
+
+.detail-btn{
+    width:100%;
+    background:#f1ebfc;
+    color:#7451ac;
+    border-radius:9px;
+    padding:14px;
+    font-weight:bold;
+}
+
+.detail-btn:hover{
+    background:#7451ac;
+    color:white;
+}
+
+.event{
+    text-align:center;
+    background:linear-gradient(115deg,#7150a7,#aa8bd8);
+    padding:65px 20px;
+    color:white;
+}
+
+.event h2{
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+.event p{
+    font-size:17px;
+    margin-bottom:25px;
+    line-height:1.8;
+}
+
+.service{
+    text-align:center;
+    padding:65px 20px;
+}
+
+.service h2{
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+.service p{
+    color:#777;
+    line-height:2;
+}
+
+footer{
+    background:#292634;
+    color:#ccc;
+    padding:40px 20px;
+    text-align:center;
+    font-size:14px;
+    line-height:2;
+}
+
+footer h3{
+    color:white;
+    font-size:24px;
+}
+
+dialog{
+    width:min(500px,92%);
+    max-height:90vh;
+    margin:auto;
+    padding:28px;
+    border:none;
+    border-radius:20px;
+    overflow:auto;
+}
+
+dialog::backdrop{
+    background:#0008;
+}
+
+.close{
+    position:absolute;
+    top:15px;
+    right:17px;
+    font-size:27px;
+    color:#555;
+    background:white;
+    border-radius:50%;
+    width:35px;
+    height:35px;
+}
+
+dialog h2{
+    color:#7555ac;
+    margin:12px 30px 15px 0;
+}
+
+dialog p{
+    line-height:1.8;
+    margin:8px 0;
+}
+
+dialog img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+dialog input,dialog select{
+    width:100%;
+    padding:12px;
+    margin:8px 0 15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font:inherit;
+}
+
+.total{
+    background:#f6f1ff;
+    padding:18px;
+    color:#7555ac;
+    font-weight:800;
+    font-size:20px;
+    border-radius:10px;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.reserve{
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    color:white;
+    background:#f39732;
+    font-weight:700;
+}
+
+.booking-item{
+    background:#f6f4fb;
+    padding:18px;
+    margin:15px 0;
+    border-radius:10px;
+}
+
+.cancel{
+    background:#ffe8e8;
+    color:#bd3434;
+    border-radius:7px;
+    padding:10px 18px;
+}
+
+.notice{
+    font-size:12px;
+    color:#888;
+    text-align:center;
+}
+
+.empty{
+    grid-column:1/-1;
+    text-align:center;
+    padding:50px;
+}
+
+@media(max-width:850px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+        padding:17px;
+    }
+
+    nav{
+        width:100%;
+        justify-content:flex-start;
+        overflow:auto;
+        gap:23px;
+        padding-bottom:5px;
+    }
+
+    nav a,nav button{
+        font-size:14px;
+    }
+
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .categories{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .search-box{
+        margin:-30px 15px 0;
+    }
+
+    .hero{
+        height:450px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    .category img{
+        width:105px;
+        height:105px;
+    }
+}
+
+@media(max-width:550px){
+
+    .hero{
+        height:400px;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .badge{
+        font-size:15px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .arrow{
+        width:32px;
+        height:32px;
+        font-size:22px;
+        top:65%;
+    }
+
+    .purple,.orange{
+        font-size:14px;
+        padding:13px 18px;
+    }
+
+    .search-box{
+        padding:13px;
+        gap:8px;
+    }
+
+    .search-box button{
+        padding:12px 15px;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .categories{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .container{
+        padding:55px 20px;
+    }
+
+    .section-title h2{
+        font-size:28px;
+    }
+
+    .section-title p{
+        font-size:14px;
+    }
+
+    .event h2{
+        font-size:25px;
+    }
+
+    section{
+        scroll-margin-top:135px;
+    }
+}
+</style>
+</head>
+
+<body id="home">
+
+<div class="top">
+    ✈ 설레는 여행의 시작, ABC여행사
+</div>
+
+<header>
+    <div class="navbar">
+
+        <a href="#home" class="logo">
+            ✈ ABC<span>여행사</span>
+        </a>
+
+        <nav>
+            <a href="#home">홈</a>
+            <a href="#special">특가여행</a>
+            <a href="#packages" onclick="showAll()">패키지여행</a>
+            <a href="#event">기획전</a>
+            <button onclick="showBookings()">예약조회</button>
+            <a href="#service">고객센터</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-bg" id="heroBg"></div>
+
+    <button class="arrow left"
+    onclick="moveSlide(-1)"
+    aria-label="이전 배너">‹</button>
+
+    <div class="hero-content">
+
+        <div class="badge" id="heroBadge">
+            유럽 일주
+        </div>
+
+        <h1 id="heroTitle">
+            Summer in Europe
+        </h1>
+
+        <p id="heroText">
+            꿈꾸던 유럽 여행을 떠나보세요!
+        </p>
+
+        <div class="hero-buttons">
+            <button class="purple"
+            onclick="openDetail(slides[current].id)">
+                일정 보기
+            </button>
+
+            <a href="#packages"
+            class="orange"
+            onclick="showAll()">
+                상품 보기
+            </a>
+        </div>
+
+    </div>
+
+    <button class="arrow right"
+    onclick="moveSlide(1)"
+    aria-label="다음 배너">›</button>
+
+    <div class="dots" id="dots"></div>
+
+</section>
+
+<form class="search-box" id="searchForm">
+
+    <input type="search"
+    id="searchInput"
+    aria-label="여행지 검색"
+    placeholder="어디로 떠나고 싶으세요?">
+
+    <button type="submit">🔍 검색</button>
+
+</form>
+
+<section class="container" id="special">
+
+    <div class="section-title">
+        <h2>📣 <span>특가여행</span></h2>
+        <p>
+            ABC여행사에서 준비한 특별한 여행을 만나보세요.
+        </p>
+    </div>
+
+    <div class="categories" id="categories"></div>
+
+</section>
+
+<section class="packages" id="packages">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>🌍 인기 <span>여행상품</span></h2>
+            <p>지금 떠나고 싶은 여행지를 선택해보세요.</p>
+        </div>
+
+        <div class="grid" id="productGrid"></div>
+
+    </div>
+
+</section>
+
+<section class="event" id="event">
+
+    <h2>✈ 나만의 특별한 여행</h2>
+
+    <p>
+        유럽부터 아시아, 호주까지<br>
+        취향에 맞는 여행을 찾아보세요.
+    </p>
+
+    <a href="#packages"
+    class="orange"
+    onclick="showAll()">
+        전체 상품 보기 →
+    </a>
+
+</section>
+
+<section class="service" id="service">
+
+    <h2>🎧 고객센터</h2>
+
+    <p>
+        여행 일정과 상품 정보는 상세보기에서 확인하세요.<br>
+        예약조회 메뉴에서 저장한 여행을 관리할 수 있습니다.
+    </p>
+
+    <br>
+
+    <button class="purple" onclick="showBookings()">
+        내 예약 확인하기
+    </button>
+
+</section>
+
+</main>
+
+<footer>
+
+    <h3>✈ ABC여행사</h3>
+
+    <p>여행의 시작부터 마지막 순간까지</p>
+
+    <p>© ABC Travel Agency. All Rights Reserved.</p>
+
+    <p>포트폴리오용 예시 홈페이지입니다.</p>
+
+</footer>
+
+<dialog id="modal">
+
+    <button class="close"
+    onclick="closeModal()"
+    aria-label="닫기">×</button>
+
+    <div id="modalContent"></div>
+
+</dialog>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+function photo(id){
+    return "https://images.unsplash.com/photo-"
+    + id + "?auto=format&fit=crop&w=1400&q=82";
+}
+
+const products = [
+
+    {
+        name:"프랑스 파리",
+        title:"낭만 가득 파리 6일",
+        price:1590000,
+        image:photo("1502602898657-3e91760cbb34"),
+        desc:"에펠탑 · 루브르 박물관 · 센강",
+        hotel:"파리 시내 4성급 호텔",
+        tag:"인기상품"
+    },
+
+    {
+        name:"일본 도쿄",
+        title:"도쿄 자유여행 4일",
+        price:599000,
+        image:photo("1540959733332-eab4deabeeaf"),
+        desc:"시부야 · 신주쿠 · 아사쿠사",
+        hotel:"도쿄 시내 비즈니스 호텔",
+        tag:"추천상품"
+    },
+
+    {
+        name:"호주 시드니",
+        title:"시드니 완전정복 6일",
+        price:1790000,
+        image:photo("1506973035872-a4ec16b8e8d9"),
+        desc:"오페라하우스 · 하버브리지 · 본다이 비치",
+        hotel:"시드니 시내 4성급 호텔",
+        tag:"특가상품"
+    },
+
+    {
+        name:"이탈리아 로마",
+        title:"클래식 이탈리아 8일",
+        price:1890000,
+        image:photo("1552832230-c0197dd311b5"),
+        desc:"로마 · 피렌체 · 베네치아",
+        hotel:"이탈리아 4성급 호텔",
+        tag:"유럽추천"
+    },
+
+    {
+        name:"미국 뉴욕",
+        title:"뉴욕 감성여행 7일",
+        price:2190000,
+        image:photo("1485871981521-5b1fd3805eee"),
+        desc:"맨해튼 · 센트럴파크 · 타임스퀘어",
+        hotel:"맨해튼 시내 호텔",
+        tag:"장거리여행"
+    },
+
+    {
+        name:"태국 방콕",
+        title:"방콕 힐링여행 5일",
+        price:699000,
+        image:photo("1508009603885-50cf7c579365"),
+        desc:"왕궁 · 왓아룬 · 짜오프라야강",
+        hotel:"방콕 5성급 호텔",
+        tag:"휴양추천"
+    }
+
+];
+
+const slides = [
+
+    {
+        id:3,
+        title:"Summer in Europe",
+        badge:"이탈리아 8일 일주",
+        text:"올여름, 아름다운 유럽으로 떠나요!"
+    },
+
+    {
+        id:0,
+        title:"Bonjour Paris",
+        badge:"낭만적인 프랑스 여행",
+        text:"에펠탑 아래에서 만나는 특별한 하루"
+    },
+
+    {
+        id:2,
+        title:"Amazing Sydney",
+        badge:"호주 시드니 6일",
+        text:"푸른 바다와 아름다운 도시의 만남"
+    }
+
+];
+
+let current = 0;
+
+function showSlide(index){
+
+    current = (index + slides.length) % slides.length;
+
+    const slide = slides[current];
+
+    $("heroBg").style.backgroundImage =
+        `url("${products[slide.id].image}")`;
+
+    $("heroTitle").textContent = slide.title;
+
+    $("heroBadge").textContent = slide.badge;
+
+    $("heroText").textContent = slide.text;
+
+    $("dots").innerHTML = slides.map((item,i)=>`
+        <button
+        class="${i===current ? 'active' : ''}"
+        onclick="showSlide(${i})"
+        aria-label="${i+1}번째 여행 배너">
+        </button>
+    `).join("");
+
+}
+
+function moveSlide(n){
+    showSlide(current+n);
+}
+
+showSlide(0);
+
+setInterval(()=>{
+    if(!$("modal").open){
+        moveSlide(1);
+    }
+},5000);
+
+function money(value){
+    return value.toLocaleString("ko-KR")+"원";
+}
+
+$("categories").innerHTML =
+products.slice(0,5).map((item,i)=>`
+
+    <button class="category"
+    onclick="openDetail(${i})">
+
+        <img src="${item.image}"
+        alt="${item.name}">
+
+        <p>${item.name}</p>
+
+    </button>
+
+`).join("");
+
+function renderProducts(keyword=""){
+
+    const search = keyword.trim().toLowerCase();
+
+    const filtered = products.filter(item=>
+
+        (item.name + item.title + item.desc + item.tag)
+        .toLowerCase()
+        .includes(search)
+
+    );
+
+    if(filtered.length===0){
+
+        $("productGrid").innerHTML = `
+            <div class="empty">
+                <h3>검색 결과가 없습니다.</h3>
+                <br>
+                <button class="purple"
+                onclick="showAll()">
+                    전체 상품 보기
+                </button>
+            </div>
+        `;
+
+        return;
+
+    }
+
+    $("productGrid").innerHTML = filtered.map(item=>{
+
+        const id = products.indexOf(item);
+
+        return `
+
+        <article class="card">
+
+            <div class="card-image">
+
+                <img src="${item.image}"
+                alt="${item.name}"
+                loading="lazy">
+
+                <span class="tag">${item.tag}</span>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="country">
+                    ${item.name}
+                </div>
+
+                <h3>${item.title}</h3>
+
+                <p class="desc">
+                    ${item.desc}
+                </p>
+
+                <div class="price">
+                    ${money(item.price)}~
+                </div>
+
+                <button class="detail-btn"
+                onclick="openDetail(${id})">
+
+                    상세보기 및 예약 →
+
+                </button>
+
+            </div>
+
+        </article>
+
+        `;
+
+    }).join("");
+
+}
+
+function showAll(){
+
+    $("searchInput").value = "";
+
+    renderProducts();
+
+}
+
+renderProducts();
+
+$("searchForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    renderProducts($("searchInput").value);
+
+    $("packages").scrollIntoView({
+        behavior:"smooth"
+    });
+
+});
+
+function closeModal(){
+    $("modal").close();
+}
+
+function openModal(){
+
+    if(!$("modal").open){
+        $("modal").showModal();
+    }
+
+}
+
+function today(){
+
+    const d = new Date();
+
+    const year = d.getFullYear();
+
+    const month =
+        String(d.getMonth()+1).padStart(2,"0");
+
+    const day =
+        String(d.getDate()).padStart(2,"0");
+
+    return `${year}-${month}-${day}`;
+
+}
+
+function openDetail(id){
+
+    const item = products[id];
+
+    $("modalContent").innerHTML = `
+
+        <img src="${item.image}"
+        alt="${item.name}">
+
+        <h2>${item.title}</h2>
+
+        <p>🌍 여행지 : ${item.name}</p>
+
+        <p>📍 일정 : ${item.desc}</p>
+
+        <p>🏨 숙소 : ${item.hotel}</p>
+
+        <p>💰 1인 가격 : ${money(item.price)}</p>
+
+        <br>
+
+        <form id="bookingForm">
+
+            <label for="travelDate">출발일</label>
+
+            <input type="date"
+            id="travelDate"
+            min="${today()}"
+            required>
+
+            <label for="people">여행 인원</label>
+
+            <select id="people"
+            onchange="updateTotal(${id})">
+
+                <option value="1">1명</option>
+                <option value="2">2명</option>
+                <option value="3">3명</option>
+                <option value="4">4명</option>
+                <option value="5">5명</option>
+                <option value="6">6명</option>
+
+            </select>
+
+            <div class="total" id="totalPrice">
+
+                총 ${money(item.price)}
+
+            </div>
+
+            <button type="submit" class="reserve">
+                예약 체험하기
+            </button>
+
+        </form>
+
+        <p class="notice">
+            예시 상품이며 실제 예약 및 결제는 진행되지 않습니다.
+        </p>
+
+    `;
+
+    $("bookingForm").addEventListener("submit",function(e){
+
+        e.preventDefault();
+
+        saveBooking(id);
+
+    });
+
+    openModal();
+
+}
+
+function updateTotal(id){
+
+    const people = Number($("people").value);
+
+    const total = products[id].price * people;
+
+    $("totalPrice").textContent =
+        "총 "+money(total);
+
+}
+
+const storageKey = "abcTravelBookings";
+
+function getBookings(){
+
+    const saved =
+        localStorage.getItem(storageKey);
+
+    if(!saved){
+        return [];
+    }
+
+    const list = JSON.parse(saved);
+
+    if(!Array.isArray(list)){
+        return [];
+    }
+
+    return list.filter(item=>
+        item &&
+        Number.isInteger(item.productId) &&
+        products[item.productId] &&
+        Number.isInteger(item.people) &&
+        item.people>=1 &&
+        item.people<=6 &&
+        typeof item.date==="string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(item.date)
+    );
+
+}
+
+function saveBooking(id){
+
+    const date = $("travelDate").value;
+
+    const people = Number($("people").value);
+
+    if(!date || date<today()){
+
+        alert("출발일을 확인해주세요.");
+
+        return;
+
+    }
+
+    try{
+
+        const bookings = getBookings();
+
+        const duplicate = bookings.some(item=>
+
+            item.productId===id &&
+            item.date===date
+
+        );
+
+        if(duplicate){
+
+            alert("같은 날짜에 이미 저장된 여행입니다.");
+
+            return;
+
+        }
+
+        bookings.push({
+
+            productId:id,
+
+            date:date,
+
+            people:people
+
+        });
+
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(bookings)
+        );
+
+        alert("여행 일정이 저장되었습니다!");
+
+        showBookings();
+
+    }catch(error){
+
+        alert("브라우저 저장 공간을 확인해주세요.");
+
+    }
+
+}
+
+function showBookings(){
+
+    let bookings;
+
+    try{
+
+        bookings = getBookings();
+
+    }catch(error){
+
+        alert("예약 정보를 불러올 수 없습니다.");
+
+        return;
+
+    }
+
+    if(bookings.length===0){
+
+        $("modalContent").innerHTML = `
+
+            <h2>내 예약 내역</h2>
+
+            <p>아직 저장된 여행이 없습니다.</p>
+
+            <br>
+
+            <button class="purple"
+            onclick="closeModal()">
+
+                확인
+
+            </button>
+
+        `;
+
+    }else{
+
+        $("modalContent").innerHTML = `
+
+            <h2>✈ 내 예약 내역</h2>
+
+            ${bookings.map((booking,i)=>{
+
+                const item =
+                    products[booking.productId];
+
+                return `
+
+                <div class="booking-item">
+
+                    <h3>${item.title}</h3>
+
+                    <p>출발일 : ${booking.date}</p>
+
+                    <p>인원 : ${booking.people}명</p>
+
+                    <p>
+                        총 금액 :
+                        ${money(item.price*booking.people)}
+                    </p>
+
+                    <button class="cancel"
+                    onclick="cancelBooking(${i})">
+
+                        예약 취소
+
+                    </button>
+
+                </div>
+
+                `;
+
+            }).join("")}
+
+            <p class="notice">
+                예약 체험 내역은 현재 브라우저에만 저장됩니다.
+            </p>
+
+        `;
+
+    }
+
+    openModal();
+
+}
+
+function cancelBooking(index){
+
+    if(!confirm("저장한 여행을 취소하시겠습니까?")){
+        return;
+    }
+
+    try{
+
+        const bookings = getBookings();
+
+        bookings.splice(index,1);
+
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(bookings)
+        );
+
+        showBookings();
+
+    }catch(error){
+
+        alert("예약 취소에 실패했습니다.");
+
+    }
+
+}
+
+$("modal").addEventListener("click",function(e){
+
+    if(e.target===this){
+        closeModal();
+    }
+
+});
+
+</script>
+</body>
+</html>
