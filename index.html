@@ -2618,5 +2618,481 @@ dialog input,dialog select{
 
 })();
 </script>
+<style>
+
+:root{
+    --navy:#102A43;
+    --teal:#087F91;
+    --gold:#FFD166;
+    --cream:#F5F9FF;
+    --muted:#64748B;
+    --blue:#176BFF;
+    --mint:#00B8A9;
+    --coral:#FF705C;
+    --purple:#8064DB;
+}
+
+body{
+    background:#fff;
+    color:#102A43;
+    font-family:Pretendard,Arial,sans-serif;
+    letter-spacing:-.4px;
+}
+
+/* 상단 안내 */
+.top{
+    background:linear-gradient(
+        110deg,
+        #1256CB,
+        #057DAD,
+        #008D83
+    );
+    color:white;
+    padding:12px;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.5px;
+}
+
+/* 헤더 */
+header{
+    background:rgba(255,255,255,.97);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid #eaf0f7;
+    box-shadow:0 4px 20px #176bff08;
+}
+
+.navbar{
+    max-width:1400px;
+    margin:auto;
+    padding:24px 6%;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:900;
+    letter-spacing:-1.5px;
+    color:#176BFF;
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.logo::before{
+    content:"✈";
+    font-size:30px;
+    color:#00A99D;
+    display:inline-block;
+    transform:rotate(-15deg);
+}
+
+.logo span{
+    font-size:19px;
+    color:#008D87;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+nav{
+    gap:34px;
+}
+
+nav a,nav button{
+    color:#26394E;
+    font-size:15px;
+    font-weight:650;
+    transition:.25s;
+    position:relative;
+}
+
+nav a:hover,nav button:hover{
+    color:#176BFF;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    height:3px;
+    width:0;
+    background:linear-gradient(
+        90deg,#176BFF,#00B8A9
+    );
+    bottom:-10px;
+    left:0;
+    border-radius:5px;
+    transition:.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+/* 메인 여행 배너 */
+.hero{
+    height:clamp(570px,73vh,760px);
+    background:#1267A3;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-bg{
+    background-position:center;
+    background-size:cover;
+    filter:saturate(1.17) brightness(1.08);
+}
+
+.hero::after{
+    background:linear-gradient(
+        100deg,
+        rgba(6,40,88,.75) 0%,
+        rgba(5,72,125,.45) 43%,
+        rgba(0,149,168,.08) 100%
+    );
+}
+
+.hero-content{
+    padding:0 10%;
+    max-width:1450px;
+    margin:auto;
+}
+
+.badge{
+    background:#ffffff26;
+    color:white;
+    padding:12px 23px;
+    border:1px solid #ffffff69;
+    border-radius:50px;
+    backdrop-filter:blur(12px);
+    font-weight:600;
+    letter-spacing:1px;
+    font-size:15px;
+}
+
+.badge::before{
+    content:"";
+    width:8px;
+    height:8px;
+    display:inline-block;
+    background:#FFD166;
+    border-radius:50%;
+    margin-right:10px;
+    vertical-align:middle;
+}
+
+.hero h1{
+    font-family:Georgia,serif;
+    font-size:clamp(55px,7vw,105px);
+    font-weight:400;
+    letter-spacing:-3px;
+    color:#fff;
+    margin:22px 0;
+    text-shadow:0 5px 30px #032c6244;
+}
+
+.hero p{
+    font-size:22px;
+    font-weight:500;
+    color:#fff;
+    margin-bottom:35px;
+    line-height:1.6;
+}
+
+.hero-buttons{
+    gap:15px;
+}
+
+.purple{
+    background:linear-gradient(
+        120deg,#145CE0,#087DAB
+    );
+    color:white;
+    border:none;
+    border-radius:12px;
+    padding:18px 32px;
+    box-shadow:0 8px 25px #176BFF35;
+    transition:.3s;
+}
+
+.hero .purple{
+    background:linear-gradient(
+        120deg,#E84C42,#D75535
+    );
+    box-shadow:0 8px 25px #ff705c45;
+}
+
+.orange{
+    background:#ffffff24;
+    border:1px solid #ffffffab;
+    color:white;
+    border-radius:12px;
+    padding:18px 32px;
+    backdrop-filter:blur(12px);
+}
+
+.orange:hover{
+    color:#176BFF;
+    background:#fff;
+}
+
+.purple:hover{
+    transform:translateY(-4px);
+    filter:brightness(1.08);
+}
+
+.arrow{
+    width:52px;
+    height:52px;
+    background:#ffffff29;
+    border:1px solid #ffffff80;
+    color:white;
+    backdrop-filter:blur(10px);
+}
+
+.arrow:hover{
+    color:#176BFF;
+    background:white;
+}
+
+.dots button{
+    background:#ffffff80;
+}
+
+.dots .active{
+    background:#5DEADB;
+    width:32px;
+    border-radius:8px;
+}
+
+/* 검색창 */
+.search-box{
+    max-width:1080px;
+    background:#fff;
+    border-radius:22px;
+    padding:29px;
+    margin:-50px auto 0;
+    border:1px solid #eaf2ff;
+    box-shadow:0 20px 60px #176BFF20;
+    gap:16px;
+}
+
+.search-box input{
+    background:#F3F7FF;
+    border:1px solid #E3EDFC;
+    padding:21px;
+    border-radius:13px;
+    font-size:17px;
+    color:#102A43;
+}
+
+.search-box input:focus{
+    border-color:#176BFF;
+    background:#fff;
+    box-shadow:0 0 0 4px #176BFF12;
+}
+
+.search-box input::placeholder{
+    color:#78899F;
+}
+
+.search-box button{
+    background:linear-gradient(
+        120deg,#176BFF,#008E9E
+    );
+    color:white;
+    border-radius:13px;
+    padding:20px 42px;
+    font-weight:700;
+    font-size:16px;
+    box-shadow:0 8px 20px #176bff24;
+    transition:.3s;
+}
+
+.search-box button:hover{
+    transform:translateY(-3px);
+    filter:brightness(1.08);
+}
+
+/* 섹션 공통 */
+.container{
+    max-width:1350px;
+    padding:100px 6%;
+}
+
+.eyebrow{
+    color:#176BFF;
+    font-size:13px;
+    letter-spacing:3px;
+    font-weight:800;
+    margin-bottom:13px;
+}
+
+.section-title h2{
+    color:#102A43;
+    font-size:38px;
+    font-weight:800;
+    letter-spacing:-1.7px;
+}
+
+.section-title p{
+    color:#718096;
+    font-size:17px;
+    line-height:1.8;
+}
+
+.section-title{
+    margin-bottom:42px;
+}
+
+/* 여행지 컬렉션 */
+#special{
+    background:white;
+}
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+}
+
+.category{
+    position:relative;
+    border-radius:22px;
+    overflow:hidden;
+    aspect-ratio:3/4;
+    box-shadow:0 10px 22px #102a4312;
+    transition:transform .4s,box-shadow .4s;
+}
+
+.category:hover{
+    transform:translateY(-10px);
+    box-shadow:0 22px 40px #102a4330;
+}
+
+.category img{
+    border:none;
+    border-radius:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:saturate(1.15);
+    transition:transform .7s;
+}
+
+.category:hover img{
+    transform:scale(1.12);
+}
+
+.category:nth-child(1)::after{
+    background:linear-gradient(
+        transparent 30%,#123DA6D9
+    );
+}
+
+.category:nth-child(2)::after{
+    background:linear-gradient(
+        transparent 30%,#B9386BD9
+    );
+}
+
+.category:nth-child(3)::after{
+    background:linear-gradient(
+        transparent 30%,#006E88D9
+    );
+}
+
+.category:nth-child(4)::after{
+    background:linear-gradient(
+        transparent 30%,#B24F1BD9
+    );
+}
+
+.category:nth-child(5)::after{
+    background:linear-gradient(
+        transparent 30%,#5C3CB4D9
+    );
+}
+
+.category p{
+    color:white;
+    font-weight:750;
+    font-size:20px;
+    bottom:25px;
+    left:20px;
+    right:12px;
+}
+
+.category p::after{
+    content:" ↗";
+    font-size:16px;
+    font-weight:400;
+}
+
+/* 인기 여행상품 */
+.packages{
+    background:linear-gradient(
+        160deg,
+        #EFF6FF 0%,
+        #F1FBFA 55%,
+        #F7F4FF 100%
+    );
+}
+
+.packages .eyebrow{
+    color:#7651D5;
+}
+
+.grid{
+    gap:27px;
+}
+
+.card{
+    border:none;
+    border-radius:23px;
+    background:#fff;
+    box-shadow:0 8px 28px #102a430d;
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-9px);
+    box-shadow:0 20px 45px #176bff20;
+}
+
+.card-image{
+    height:250px;
+    background:#E4F0FF;
+}
+
+.card-image img{
+    filter:saturate(1.12);
+    transition:transform .65s;
+}
+
+.card:hover img{
+    transform:scale(1.08);
+}
+
+.tag{
+    background:#176BFF;
+    color:white;
+    border-radius:9px;
+    font-weight:650;
+    padding:9px 15px;
+    font-size:13px;
+}
+
+.card:nth-child(6n+1) .tag{
+    background:#176BFF;
+}
+
+.card:nth-child(6n+2) .tag{
+    background:#D43F76;
+}
+
+.card:nth-child(6n+3) .tag{
+    background:#007F80;
+}
+
+.card:nth-child(6n+4) .tag{
 </body>
 </html>
