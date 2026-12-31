@@ -3316,5 +3316,759 @@ footer{
 
 })();
 </script>
+<style>
+
+/* ABC TRAVEL - SUNSHINE EDITION */
+
+:root{
+ --blue:#246BFD;
+ --navy:#17345B;
+ --mint:#16D6B2;
+ --coral:#FF7968;
+ --purple:#9875ED;
+ --gray:#647995;
+}
+
+body{
+ background:#FFFFFF;
+ color:#17345B;
+}
+
+/* 깨끗한 화이트 헤더 */
+
+header,
+header.scrolled{
+ background:rgba(255,255,255,.97);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid #E8F2FC;
+ box-shadow:0 5px 30px #2256880A;
+}
+
+.navbar{
+ min-height:82px;
+ border:none;
+}
+
+.logo,
+header.scrolled .logo{
+ color:#246BFD;
+ font-weight:900;
+}
+
+.logo small,
+header.scrolled .logo small{
+ color:#009E99;
+}
+
+.logo-icon,
+header.scrolled .logo-icon{
+ background:linear-gradient(
+  135deg,#246BFD,#13CDB7
+ );
+ color:white;
+ transform:rotate(-8deg);
+ border-radius:15px 15px 15px 4px;
+ box-shadow:0 6px 16px #246BFD30;
+}
+
+nav a,
+nav button,
+header.scrolled nav a,
+header.scrolled nav button{
+ color:#233D60;
+ text-shadow:none;
+ font-weight:650;
+}
+
+nav a:hover,
+nav button:hover,
+header.scrolled nav a:hover,
+header.scrolled nav button:hover{
+ color:#246BFD;
+}
+
+.nav-book,
+header.scrolled .nav-book{
+ background:#E9F3FF;
+ color:#246BFD;
+ border:none;
+}
+
+/* 밝은 메인 여행 사진 */
+
+.hero{
+ background:#BCEAFF;
+ min-height:720px;
+ height:92svh;
+}
+
+#heroPhoto{
+ filter:brightness(1.12) saturate(1.20);
+ background-position:center;
+}
+
+/* 어두운 필터 대신 밝은 하늘색 그라데이션 */
+
+.hero::before{
+ background:linear-gradient(
+  90deg,
+  rgba(237,249,255,.98) 0%,
+  rgba(227,246,255,.91) 25%,
+  rgba(218,242,255,.69) 43%,
+  rgba(215,242,255,.12) 68%,
+  transparent 100%
+ );
+}
+
+.hero::after{
+ background:linear-gradient(
+  0deg,
+  rgba(255,255,255,.20),
+  transparent 35%
+ );
+}
+
+.hero-content{
+ padding-top:65px;
+}
+
+.hero-label{
+ color:#125DBF;
+ font-size:13px;
+ font-weight:800;
+ letter-spacing:3px;
+ background:#FFFFFFA8;
+ border:1px solid #FFFFFF;
+ border-radius:40px;
+ padding:12px 20px;
+ box-shadow:0 4px 15px #246BFD0D;
+}
+
+.hero-label::before{
+ width:9px;
+ height:9px;
+ border-radius:50%;
+ background:#00BFAC;
+ margin-right:10px;
+}
+
+.hero h1{
+ color:#13345C;
+ font-size:clamp(45px,5vw,82px);
+ font-weight:900;
+ line-height:1.24;
+ letter-spacing:-3px;
+ text-shadow:none;
+}
+
+#highlight{
+ background:linear-gradient(
+  110deg,#245BEB,#007FC5,#008E88
+ );
+ background-clip:text;
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+ color:transparent!important;
+}
+
+#heroText{
+ color:#345574;
+ font-size:20px;
+ font-weight:500;
+ line-height:1.8;
+ text-shadow:none;
+}
+
+.hero .primary{
+ background:linear-gradient(
+  115deg,#246BFD,#008BBF
+ );
+ color:white;
+ border:none;
+ border-radius:50px;
+ padding:19px 32px;
+ box-shadow:0 10px 25px #246BFD35;
+}
+
+.hero .primary:hover{
+ background:linear-gradient(
+  115deg,#1353E8,#008E8B
+ );
+ transform:translateY(-5px);
+}
+
+.hero .secondary{
+ background:#FFFFFFE8;
+ color:#2458BE;
+ border:1px solid #D8E8FF;
+ box-shadow:0 8px 25px #234F8010;
+ border-radius:50px;
+}
+
+.hero .secondary:hover{
+ background:#FFFFFF;
+ color:#008A83;
+ transform:translateY(-5px);
+}
+
+/* 비행기 애니메이션 */
+
+.flight{
+ opacity:.95;
+}
+
+.flight>path{
+ stroke:#FFFFFF;
+ stroke-width:2.5;
+}
+
+.flight .plane{
+ fill:#FFFFFF;
+ filter:drop-shadow(0 4px 5px #1755A755);
+}
+
+/* 여행지 미리보기 카드 */
+
+.next-card{
+ border:3px solid #FFFFFFE8;
+ border-radius:25px;
+ box-shadow:0 18px 40px #174F8433;
+}
+
+.next-card img{
+ filter:brightness(1.09) saturate(1.16);
+}
+
+.next-card::after{
+ background:linear-gradient(
+  transparent 40%,
+  #063C71C9
+ );
+}
+
+.next-card:nth-child(2)::after{
+ background:linear-gradient(
+  transparent 40%,
+  #653D9EC9
+ );
+}
+
+.next-arrow{
+ background:white;
+ color:#246BFD;
+}
+
+.slider-controls{
+ background:#FFFFFFE8;
+ color:#234568;
+ padding:9px 18px;
+ border-radius:50px;
+ box-shadow:0 8px 30px #20498515;
+ backdrop-filter:blur(18px);
+}
+
+.slider-controls button{
+ background:#EDF5FF;
+ border:none;
+ color:#246BFD;
+ width:35px;
+ height:35px;
+}
+
+.slider-controls button:hover{
+ background:#246BFD;
+ color:white;
+}
+
+.travel-progress{
+ background:#DBE8F7;
+}
+
+.travel-progress span{
+ background:linear-gradient(
+  90deg,#246BFD,#16C7B0
+ );
+}
+
+/* 여행 검색창 */
+
+.search{
+ border-radius:25px;
+ background:white;
+ border:1px solid #E0EDFF;
+ box-shadow:
+  0 25px 60px #246BFD16,
+  0 5px 15px #2277BA08;
+}
+
+.field{
+ border-color:#E1EDFA;
+}
+
+.field label{
+ color:#6481A1;
+ font-weight:600;
+}
+
+.field input,
+.field select{
+ color:#17345B;
+ background:white;
+}
+
+.search-btn{
+ background:linear-gradient(
+  110deg,#246BFD,#009CC6
+ );
+ color:white;
+ border-radius:16px;
+ font-weight:750;
+ box-shadow:0 10px 24px #246BFD28;
+}
+
+/* 인기 여행지 */
+
+#destination{
+ position:relative;
+}
+
+.heading h2{
+ color:#17345B;
+}
+
+.eyebrow{
+ color:#246BFD;
+}
+
+.accent{
+ background:linear-gradient(
+  100deg,#246BFD,#008E9C
+ );
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.destination{
+ border-radius:25px;
+ box-shadow:0 12px 35px #1F669618;
+}
+
+.destination img{
+ filter:brightness(1.08) saturate(1.15);
+}
+
+.destination:nth-child(1)::after{
+ background:linear-gradient(
+  transparent 35%,#2455BBCF
+ );
+}
+
+.destination:nth-child(2)::after{
+ background:linear-gradient(
+  transparent 35%,#BE487ECE
+ );
+}
+
+.destination:nth-child(3)::after{
+ background:linear-gradient(
+  transparent 35%,#008B89DC
+ );
+}
+
+.destination:nth-child(4)::after{
+ background:linear-gradient(
+  transparent 35%,#C04D27D9
+ );
+}
+
+.destination:nth-child(5)::after{
+ background:linear-gradient(
+  transparent 35%,#7045B9D9
+ );
+}
+
+/* 여행 취향 추천 */
+
+.fun-card:first-child{
+ background:
+ radial-gradient(
+  circle at 90% 10%,
+  #FFFFFFBB,
+  transparent 38%
+ ),
+ linear-gradient(
+  125deg,#E1F3FF,#C5FAEE
+ );
+ color:#115D8D;
+}
+
+.fun-card:last-child{
+ background:
+ radial-gradient(
+  circle at 90% 10%,
+  #FFFFFFBB,
+  transparent 38%
+ ),
+ linear-gradient(
+  125deg,#EFE5FF,#FFE1EA
+ );
+ color:#743D9F;
+}
+
+.fun-card{
+ border:1px solid #FFFFFF;
+ box-shadow:0 12px 35px #24457709;
+}
+
+.fun-card button{
+ color:#245BBA;
+ background:white;
+ border-radius:35px;
+ font-weight:700;
+ box-shadow:0 8px 18px #1945750D;
+}
+
+/* 다채로운 여행상품 영역 */
+
+.packages{
+ background:
+ radial-gradient(
+  circle at 8% 12%,
+  #DFF5FF,
+  transparent 35%
+ ),
+ radial-gradient(
+  circle at 92% 25%,
+  #F1E9FF,
+  transparent 38%
+ ),
+ radial-gradient(
+  circle at 60% 95%,
+  #DAFAF2,
+  transparent 40%
+ ),
+ #F7FAFF;
+}
+
+.card{
+ background:white;
+ border-radius:24px;
+ border:1px solid #FFFFFF;
+ box-shadow:0 10px 30px #1E548A0C;
+}
+
+.card-photo img{
+ filter:brightness(1.06) saturate(1.12);
+}
+
+.card:hover{
+ box-shadow:0 22px 48px #246BFD1C;
+}
+
+.card h3{
+ color:#153354;
+ font-size:23px;
+}
+
+.price{
+ color:#1758D6;
+}
+
+.detail{
+ background:#EBF4FF;
+ color:#1758D6;
+ border-radius:13px;
+}
+
+.detail:hover{
+ background:linear-gradient(
+  110deg,#246BFD,#009DBA
+ );
+ color:white;
+}
+
+.heart.active{
+ background:#FFF0F3;
+ color:#F04470;
+}
+
+.filters select,
+.filters button{
+ border:1px solid #DCEBFA;
+ background:white;
+}
+
+.filters button.selected{
+ background:#246BFD;
+ color:white;
+ border-color:#246BFD;
+}
+
+/* 밝은 여행 기획전 배너 */
+
+.promo{
+ background:
+ linear-gradient(
+  110deg,
+  rgba(14,79,177,.55),
+  rgba(0,135,143,.35)
+ ),
+ url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800&q=90")
+ center/cover;
+ padding:145px 20px;
+}
+
+.promo h2{
+ color:white;
+ font-size:clamp(34px,4vw,60px);
+ text-shadow:0 3px 18px #00396966;
+}
+
+.promo p{
+ color:white;
+ font-weight:500;
+ text-shadow:0 2px 8px #00396988;
+}
+
+.promo .primary{
+ background:#FFDC6B;
+ color:#17345B;
+ border:none;
+ box-shadow:0 8px 28px #00396925;
+}
+
+/* 고객센터 */
+
+.faq{
+ max-width:900px;
+}
+
+.faq details{
+ background:#F6FAFF;
+ border:1px solid #E7F0FC;
+ border-radius:17px;
+ padding:24px;
+ margin-bottom:13px;
+}
+
+.faq details[open]{
+ background:#ECF6FF;
+ border-color:#CBE4FF;
+}
+
+.faq summary{
+ color:#17345B;
+}
+
+.faq details p{
+ color:#56718E;
+}
+
+/* 예약창 */
+
+dialog{
+ border-radius:26px;
+}
+
+dialog h2{
+ color:#16395F;
+}
+
+.total{
+ background:linear-gradient(
+  110deg,#E8F3FF,#E0FAF5
+ );
+ color:#1456BE;
+}
+
+.reserve{
+ background:linear-gradient(
+  110deg,#D94739,#C8542D
+ );
+ box-shadow:0 7px 20px #FF796828;
+}
+
+.ticket{
+ background:linear-gradient(
+  130deg,#EDF6FF,#EBFCF8
+ );
+}
+
+footer{
+ background:linear-gradient(
+  115deg,#133967,#165186
+ );
+ color:#DDEEFF;
+}
+
+#up{
+ background:linear-gradient(
+  130deg,#246BFD,#009EAA
+ );
+}
+
+/* 모바일 */
+
+@media(max-width:950px){
+
+ .hero{
+  min-height:690px;
+ }
+
+ .hero::before{
+  background:linear-gradient(
+   90deg,
+   #EDF9FFF5,
+   #E3F6FFCC 45%,
+   #DDF5FF44
+  );
+ }
+
+ .hero h1{
+  max-width:100%;
+  font-size:51px;
+ }
+
+ .slider-controls{
+  left:5%;
+  right:auto;
+ }
+
+ .field{
+  border:none;
+ }
+}
+
+@media(max-width:600px){
+
+ .navbar{
+  min-height:auto;
+ }
+
+ .hero{
+  min-height:650px;
+  height:88svh;
+ }
+
+ .hero::before{
+  background:linear-gradient(
+   105deg,
+   rgba(240,250,255,.96),
+   rgba(225,246,255,.78) 58%,
+   rgba(225,249,255,.36)
+  );
+ }
+
+ .hero-content{
+  padding-top:65px;
+ }
+
+ .hero h1{
+  font-size:clamp(34px,8.5vw,45px);
+  letter-spacing:-1.8px;
+ }
+
+ .hero-label{
+  font-size:10px;
+  padding:10px 14px;
+  letter-spacing:1px;
+ }
+
+ #heroText{
+  font-size:16px;
+ }
+
+ .hero .primary,
+ .hero .secondary{
+  font-size:13px;
+  padding:15px 17px;
+ }
+
+ .slider-controls{
+  padding:7px 11px;
+ }
+
+ .slider-controls button{
+  width:30px;
+  height:30px;
+ }
+
+ .search{
+  padding:16px 12px;
+ }
+
+ .search-btn{
+  font-size:14px;
+ }
+
+ .promo{
+  padding:100px 20px;
+ }
+
+ .faq details{
+  padding:20px;
+ }
+
+ .flight{
+  opacity:.65;
+ }
+}
+
+</style>
+
+<script>
+
+(function(){
+
+ slides[0].title="오늘보다 더 설레는,";
+ slides[0].highlight="내일을 여행하다.";
+ slides[0].text="눈부신 바다와 햇살이 기다리는 시드니";
+
+ slides[1].title="낭만이 가득한,";
+ slides[1].highlight="파리의 어느 날.";
+ slides[1].text="에펠탑 아래에서 만나는 영화 같은 하루";
+
+ slides[2].title="햇살을 따라,";
+ slides[2].highlight="이탈리아로.";
+ slides[2].text="골목마다 아름다운 이야기가 펼쳐지는 여행";
+
+ slides[3].title="새로운 풍경,";
+ slides[3].highlight="새로운 설렘.";
+ slides[3].text="도쿄에서 발견하는 나만의 특별한 순간";
+
+ if(slides[4]){
+  slides[4].title="잠시 쉬어가는,";
+  slides[4].highlight="나만의 휴가.";
+  slides[4].text="따뜻한 방콕에서 즐기는 여유로운 하루";
+ }
+
+ document.querySelector(".hero .primary")
+ .textContent="여행 시작하기 →";
+
+ document.querySelector(".hero .secondary")
+ .textContent="♡ 나만의 여행 찾기";
+
+ document.querySelector(".promo h2")
+ .textContent="다음 여행은 어디로 떠날까요?";
+
+ document.querySelector(".promo p").innerHTML=
+ "좋아하는 풍경을 찾아서,<br>오늘도 새로운 여행을 시작해 보세요.";
+
+ document.querySelector(
+  "#destination .heading h2"
+ ).innerHTML=
+ '지금 가장 <span class="accent">설레는 여행지</span>';
+
+ document.querySelector(
+  "#packages .heading h2"
+ ).innerHTML=
+ '당신을 위한 <span class="accent">특별한 여행</span>';
+
+ showSlide(0);
+
+})();
+
+</script>
 </body>
 </html>
