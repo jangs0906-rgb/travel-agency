@@ -1427,5 +1427,1196 @@ $("modal").addEventListener("click",function(e){
 });
 
 </script>
+<style>
+:root{
+    --navy:#102B3F;
+    --teal:#087F78;
+    --gold:#C5A46D;
+    --cream:#F8F7F4;
+    --muted:#687781;
+}
+
+body{
+    background:var(--cream);
+    color:var(--navy);
+    letter-spacing:-.3px;
+}
+
+.top{
+    background:var(--navy);
+    color:#fff;
+    font-size:12px;
+    padding:10px;
+    letter-spacing:1px;
+}
+
+header{
+    background:rgba(255,255,255,.97);
+    backdrop-filter:blur(18px);
+    box-shadow:none;
+    border-bottom:1px solid #e8edee;
+}
+
+.navbar{
+    max-width:1350px;
+    padding:25px 5%;
+}
+
+.logo{
+    color:var(--navy);
+    font-size:26px;
+    font-weight:900;
+    letter-spacing:-1px;
+}
+
+.logo span{
+    color:var(--teal);
+    font-size:16px;
+    letter-spacing:3px;
+}
+
+nav{
+    gap:32px;
+}
+
+nav a,nav button{
+    color:var(--navy);
+    font-size:15px;
+    font-weight:600;
+    transition:.25s;
+}
+
+nav a:hover,nav button:hover{
+    color:var(--teal);
+}
+
+.hero{
+    height:clamp(550px,72vh,750px);
+    justify-content:flex-start;
+    text-align:left;
+    background:var(--navy);
+}
+
+.hero-bg{
+    background-position:center;
+    background-size:cover;
+}
+
+.hero::after{
+    background:linear-gradient(
+        90deg,
+        rgba(5,25,40,.79) 0%,
+        rgba(5,25,40,.43) 47%,
+        rgba(5,25,40,.10) 100%
+    );
+}
+
+.hero-content{
+    width:100%;
+    max-width:1350px;
+    margin:auto;
+    padding:0 10%;
+}
+
+.badge{
+    background:transparent;
+    color:#f0d6a4;
+    padding:0;
+    border-radius:0;
+    font-size:15px;
+    letter-spacing:3px;
+    font-weight:600;
+}
+
+.badge::before{
+    content:"";
+    display:inline-block;
+    width:35px;
+    height:1px;
+    margin-right:15px;
+    vertical-align:middle;
+    background:var(--gold);
+}
+
+.hero h1{
+    font-family:Georgia,serif;
+    font-size:clamp(52px,7vw,105px);
+    font-weight:400;
+    letter-spacing:-3px;
+    line-height:1.1;
+    margin:22px 0;
+    text-shadow:none;
+}
+
+.hero p{
+    font-size:20px;
+    line-height:1.8;
+    font-weight:400;
+    margin-bottom:32px;
+    text-shadow:none;
+}
+
+.hero-buttons{
+    justify-content:flex-start;
+    gap:12px;
+}
+
+.purple,.orange{
+    padding:17px 30px;
+    border-radius:5px;
+    font-weight:600;
+    font-size:15px;
+}
+
+.purple{
+    background:var(--teal);
+    color:white;
+}
+
+.orange{
+    background:transparent;
+    border:1px solid #ffffffaa;
+    color:white;
+}
+
+.orange:hover{
+    background:white;
+    color:var(--navy);
+}
+
+.arrow{
+    background:#ffffff18;
+    border:1px solid #ffffff80;
+    backdrop-filter:blur(8px);
+    width:48px;
+    height:48px;
+    transition:.3s;
+}
+
+.arrow:hover{
+    background:white;
+    color:var(--navy);
+}
+
+.left{
+    left:2%;
+}
+
+.right{
+    right:2%;
+}
+
+.dots{
+    left:50%;
+    transform:translateX(-50%);
+    bottom:85px;
+}
+
+.dots button{
+    width:8px;
+    height:8px;
+    background:#ffffff70;
+    transition:.3s;
+}
+
+.dots .active{
+    width:30px;
+    border-radius:10px;
+    background:white;
+}
+
+.search-box{
+    max-width:1000px;
+    margin:-45px auto 0;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 18px 50px #102b3f18;
+}
+
+.search-box input{
+    background:#f4f6f6;
+    border:1px solid transparent;
+    border-radius:6px;
+    padding:20px;
+    color:var(--navy);
+    font-size:16px;
+}
+
+.search-box input:focus{
+    border-color:var(--teal);
+}
+
+.search-box button{
+    padding:18px 35px;
+    background:var(--teal);
+    border-radius:6px;
+    transition:.25s;
+}
+
+.search-box button:hover{
+    background:var(--navy);
+}
+
+.container{
+    max-width:1280px;
+    padding:95px 5%;
+}
+
+.section-title{
+    text-align:left;
+    margin-bottom:38px;
+}
+
+.section-title h2{
+    font-size:36px;
+    font-weight:800;
+    letter-spacing:-1.4px;
+    color:var(--navy);
+}
+
+.section-title h2 span{
+    color:var(--teal);
+}
+
+.section-title p{
+    font-size:16px;
+    color:var(--muted);
+}
+
+.eyebrow{
+    color:var(--teal);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:3px;
+    margin-bottom:13px;
+}
+
+.categories{
+    gap:18px;
+}
+
+.category{
+    position:relative;
+    overflow:hidden;
+    border-radius:12px;
+    aspect-ratio:3/4;
+    background:var(--navy);
+}
+
+.category img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border:none;
+    border-radius:0;
+    transition:transform .7s;
+}
+
+.category:hover img{
+    transform:scale(1.1);
+    border:none;
+}
+
+.category::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        transparent 35%,
+        #071e30bb 100%
+    );
+}
+
+.category p{
+    position:absolute;
+    bottom:22px;
+    left:18px;
+    color:white;
+    z-index:2;
+    font-size:19px;
+    font-weight:700;
+    text-align:left;
+}
+
+.packages{
+    background:#edf2f1;
+}
+
+.grid{
+    gap:28px;
+}
+
+.card{
+    background:white;
+    border-radius:14px;
+    border:1px solid #e8edeb;
+    box-shadow:none;
+}
+
+.card:hover{
+    box-shadow:0 18px 40px #102b3f15;
+    transform:translateY(-6px);
+}
+
+.card-image{
+    height:245px;
+}
+
+.card-image img{
+    transition:transform .7s;
+}
+
+.tag{
+    background:#ffffffed;
+    color:var(--navy);
+    font-size:12px;
+    font-weight:700;
+    border-radius:5px;
+    padding:9px 13px;
+}
+
+.card-body{
+    padding:25px;
+}
+
+.country{
+    color:var(--teal);
+    font-size:13px;
+    letter-spacing:.5px;
+}
+
+.card h3{
+    color:var(--navy);
+    font-size:22px;
+    font-weight:750;
+}
+
+.desc{
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.7;
+}
+
+.price{
+    color:var(--navy);
+    font-size:25px;
+    letter-spacing:-.7px;
+}
+
+.detail-btn{
+    background:white;
+    color:var(--teal);
+    border:1px solid var(--teal);
+    border-radius:6px;
+    padding:15px;
+    transition:.25s;
+}
+
+.detail-btn:hover{
+    background:var(--teal);
+    color:white;
+}
+
+.wish-btn{
+    position:absolute;
+    top:15px;
+    right:15px;
+    width:40px;
+    height:40px;
+    background:#fffffff2;
+    border-radius:50%;
+    color:var(--navy);
+    font-size:24px;
+    display:grid;
+    place-items:center;
+    transition:.25s;
+    z-index:3;
+}
+
+.wish-btn:hover{
+    transform:scale(1.12);
+}
+
+.wish-btn.saved{
+    color:#cf5360;
+}
+
+.filters{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.filters select,.filters button{
+    min-height:45px;
+    padding:12px 18px;
+    border:1px solid #d8e0df;
+    border-radius:7px;
+    background:white;
+    color:var(--navy);
+    font:inherit;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.filters select:focus{
+    outline:2px solid var(--teal);
+}
+
+.filters button.selected{
+    background:var(--teal);
+    color:white;
+    border-color:var(--teal);
+}
+
+.result-count{
+    margin-left:auto;
+    color:var(--muted);
+    font-size:14px;
+}
+
+.event{
+    padding:110px 20px;
+    background:
+    linear-gradient(#102b3fa8,#102b3fa8),
+    url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600&q=85")
+    center/cover;
+}
+
+.event h2{
+    font-size:40px;
+    letter-spacing:-1px;
+}
+
+.event p{
+    color:#ffffffe0;
+}
+
+.service{
+    padding:90px 20px;
+    background:white;
+}
+
+.service h2{
+    color:var(--navy);
+}
+
+footer{
+    background:#102B3F;
+    padding:55px 20px;
+    color:#b9c7d0;
+}
+
+footer h3{
+    color:white;
+    letter-spacing:2px;
+}
+
+dialog{
+    border-radius:15px;
+    color:var(--navy);
+    padding:30px;
+}
+
+dialog h2{
+    color:var(--navy);
+    font-size:25px;
+}
+
+dialog::backdrop{
+    background:#071e3099;
+    backdrop-filter:blur(5px);
+}
+
+dialog img{
+    border-radius:10px;
+    height:225px;
+}
+
+dialog input,dialog select{
+    border-color:#dce4e3;
+}
+
+.total{
+    background:#e9f5f2;
+    color:var(--teal);
+}
+
+.reserve{
+    background:var(--teal);
+    padding:17px;
+}
+
+.booking-item{
+    background:#f1f6f5;
+}
+
+.toast{
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translate(-50%,20px);
+    background:var(--navy);
+    color:white;
+    padding:17px 25px;
+    border-radius:10px;
+    box-shadow:0 8px 30px #0002;
+    opacity:0;
+    transition:.3s;
+    z-index:500;
+    pointer-events:none;
+    max-width:90%;
+    text-align:center;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translate(-50%,0);
+}
+
+.back-top{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:48px;
+    height:48px;
+    background:var(--navy);
+    color:white;
+    border-radius:50%;
+    font-size:23px;
+    box-shadow:0 5px 20px #0002;
+    z-index:90;
+}
+
+@media(max-width:900px){
+
+    .navbar{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    nav{
+        overflow:auto;
+        gap:24px;
+        width:100%;
+    }
+
+    .categories{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .search-box{
+        margin:-40px 5% 0;
+    }
+
+    .hero-content{
+        padding:0 12%;
+    }
+
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+
+    .top{
+        font-size:11px;
+    }
+
+    .navbar{
+        padding:17px;
+    }
+
+    .logo{
+        font-size:24px;
+    }
+
+    .hero{
+        height:500px;
+    }
+
+    .hero-content{
+        padding:0 7%;
+    }
+
+    .hero h1{
+        font-size:49px;
+        letter-spacing:-2px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .badge{
+        font-size:12px;
+        letter-spacing:1px;
+    }
+
+    .hero-buttons{
+        gap:8px;
+    }
+
+    .purple,.orange{
+        padding:14px 18px;
+        font-size:14px;
+    }
+
+    .arrow{
+        width:34px;
+        height:34px;
+        top:auto;
+        bottom:71px;
+    }
+
+    .left{
+        left:7%;
+    }
+
+    .right{
+        right:7%;
+    }
+
+    .search-box{
+        padding:12px;
+        gap:8px;
+        margin:-30px 4% 0;
+    }
+
+    .search-box input{
+        padding:14px;
+        font-size:14px;
+    }
+
+    .search-box button{
+        padding:14px 18px;
+    }
+
+    .container{
+        padding:65px 5%;
+    }
+
+    .section-title h2{
+        font-size:27px;
+    }
+
+    .categories{
+        grid-template-columns:repeat(2,1fr);
+        gap:12px;
+    }
+
+    .category p{
+        left:14px;
+        bottom:15px;
+        font-size:17px;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .filters{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:9px;
+    }
+
+    .filters select,.filters button{
+        width:100%;
+        min-width:0;
+        padding:12px 8px;
+        font-size:13px;
+    }
+
+    .result-count{
+        margin:5px 0;
+        grid-column:1/-1;
+    }
+
+    .event h2{
+        font-size:29px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    *{
+        transition:none!important;
+        scroll-behavior:auto!important;
+    }
+}
+</style>
+
+<script>
+(function(){
+
+    const find = selector =>
+        document.querySelector(selector);
+
+    find(".logo").innerHTML =
+        'ABC <span>TRAVEL</span>';
+
+    find(".logo").setAttribute(
+        "aria-label","ABC여행사 홈"
+    );
+
+    find(".top").textContent =
+        "ABC TRAVEL  ·  당신의 다음 여행을 발견하세요";
+
+    find(".search-box button").textContent =
+        "여행 검색";
+
+    find("#searchInput").placeholder =
+        "가고 싶은 도시나 국가를 검색하세요";
+
+    find("#special .section-title").innerHTML = `
+        <div class="eyebrow">
+            TRENDING DESTINATIONS
+        </div>
+        <h2>지금 주목받는 여행지</h2>
+        <p>도시마다 다른 매력을 만나보세요.</p>
+    `;
+
+    find("#packages .section-title").innerHTML = `
+        <div class="eyebrow">
+            CURATED JOURNEYS
+        </div>
+        <h2>추천 여행 컬렉션</h2>
+        <p>예산과 취향에 맞는 여행을 찾아보세요.</p>
+    `;
+
+    find(".event h2").textContent =
+        "어디로 떠나고 싶으신가요?";
+
+    find(".service h2").textContent =
+        "여행 준비를 도와드릴게요";
+
+    find("footer h3").textContent =
+        "ABC TRAVEL";
+
+    find("#productGrid").insertAdjacentHTML(
+        "beforebegin",
+        `
+        <div class="filters">
+
+            <select id="budgetFilter"
+            aria-label="1인 여행 예산">
+
+                <option value="0">전체 예산</option>
+
+                <option value="700000">
+                    70만원 이하
+                </option>
+
+                <option value="1000000">
+                    100만원 이하
+                </option>
+
+                <option value="1500000">
+                    150만원 이하
+                </option>
+
+                <option value="2000000">
+                    200만원 이하
+                </option>
+
+            </select>
+
+            <select id="sortFilter"
+            aria-label="상품 정렬">
+
+                <option value="default">
+                    추천순
+                </option>
+
+                <option value="low">
+                    낮은 가격순
+                </option>
+
+                <option value="high">
+                    높은 가격순
+                </option>
+
+            </select>
+
+            <button id="wishlistFilter"
+            aria-pressed="false">
+
+                ♡ 찜한 여행
+
+            </button>
+
+            <button id="resetFilter">
+                필터 초기화
+            </button>
+
+            <span id="resultCount"
+            class="result-count"
+            aria-live="polite"></span>
+
+        </div>
+        `
+    );
+
+    document.body.insertAdjacentHTML(
+        "beforeend",
+        `
+        <div class="toast"
+        id="travelToast"
+        role="status"></div>
+
+        <button class="back-top"
+        id="backTop"
+        aria-label="페이지 맨 위로"
+        hidden>↑</button>
+        `
+    );
+
+    const wishKey = "abcPremiumWishlist";
+
+    let wishlist = [];
+
+    try{
+
+        const saved = JSON.parse(
+            localStorage.getItem(wishKey) || "[]"
+        );
+
+        if(Array.isArray(saved)){
+
+            wishlist = [...new Set(
+                saved.filter(id=>
+                    Number.isInteger(id) &&
+                    products[id]
+                )
+            )];
+
+        }
+
+    }catch(error){
+
+        wishlist = [];
+
+    }
+
+    let onlyWishlist = false;
+
+    let toastTimer;
+
+    function notify(message){
+
+        const toast = $("travelToast");
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(()=>{
+
+            toast.classList.remove("show");
+
+        },2200);
+
+    }
+
+    function toggleWish(id){
+
+        const alreadySaved =
+            wishlist.includes(id);
+
+        if(alreadySaved){
+
+            wishlist = wishlist.filter(
+                item=>item!==id
+            );
+
+        }else{
+
+            wishlist.push(id);
+
+        }
+
+        try{
+
+            localStorage.setItem(
+                wishKey,
+                JSON.stringify(wishlist)
+            );
+
+            notify(
+                alreadySaved
+                ? "찜 목록에서 삭제했습니다."
+                : "찜한 여행에 추가했습니다."
+            );
+
+        }catch(error){
+
+            notify(
+                "현재 화면에서만 찜 목록이 유지됩니다."
+            );
+
+        }
+
+        updateProducts();
+
+    }
+
+    function updateProducts(){
+
+        const budget =
+            Number($("budgetFilter").value);
+
+        const sort =
+            $("sortFilter").value;
+
+        const normalize = value =>
+            value.toLowerCase().replace(/\s/g,"");
+
+        const keyword = normalize(
+            $("searchInput").value
+        );
+
+        let list = products.map(
+            (product,id)=>({product,id})
+        );
+
+        list = list.filter(({product,id})=>{
+
+            const text = normalize(
+                product.name +
+                product.title +
+                product.desc +
+                product.tag
+            );
+
+            return text.includes(keyword)
+            && (!budget || product.price<=budget)
+            && (!onlyWishlist ||
+                wishlist.includes(id));
+
+        });
+
+        if(sort==="low"){
+
+            list.sort((a,b)=>
+                a.product.price-b.product.price
+            );
+
+        }
+
+        if(sort==="high"){
+
+            list.sort((a,b)=>
+                b.product.price-a.product.price
+            );
+
+        }
+
+        $("resultCount").textContent =
+            `총 ${list.length}개의 여행상품`;
+
+        $("wishlistFilter").textContent =
+            `♡ 찜한 여행 (${wishlist.length})`;
+
+        $("wishlistFilter").classList.toggle(
+            "selected",onlyWishlist
+        );
+
+        $("wishlistFilter").setAttribute(
+            "aria-pressed",String(onlyWishlist)
+        );
+
+        if(!list.length){
+
+            $("productGrid").innerHTML = `
+                <div class="empty">
+
+                    <h3>
+                        ${onlyWishlist
+                        ? "조건에 맞는 찜한 여행이 없습니다."
+                        : "조건에 맞는 여행이 없습니다."}
+                    </h3>
+
+                    <br>
+
+                    <button class="purple"
+                    onclick="showAll()">
+
+                        전체 여행 보기
+
+                    </button>
+
+                </div>
+            `;
+
+            return;
+
+        }
+
+        $("productGrid").innerHTML =
+            list.map(({product:p,id})=>{
+
+                const saved =
+                    wishlist.includes(id);
+
+                return `
+
+                <article class="card">
+
+                    <div class="card-image">
+
+                        <img
+                        src="${p.image}"
+                        alt="${p.name}"
+                        loading="lazy">
+
+                        <span class="tag">
+                            ${p.tag}
+                        </span>
+
+                        <button
+                        class="wish-btn ${saved?'saved':''}"
+                        data-wish="${id}"
+                        aria-label="${p.name} 찜하기"
+                        aria-pressed="${saved}">
+
+                            ${saved?'♥':'♡'}
+
+                        </button>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="country">
+                            ${p.name}
+                        </div>
+
+                        <h3>${p.title}</h3>
+
+                        <p class="desc">
+                            ${p.desc}
+                        </p>
+
+                        <div class="price">
+
+                            <small style="
+                            font-size:13px;
+                            color:#687781;
+                            font-weight:400;">
+
+                                1인 기준
+
+                            </small>
+
+                            ${money(p.price)}~
+
+                        </div>
+
+                        <button class="detail-btn"
+                        onclick="openDetail(${id})">
+
+                            여행 자세히 보기 →
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+                `;
+
+            }).join("");
+
+    }
+
+    $("productGrid").addEventListener(
+        "click",event=>{
+
+            const button =
+                event.target.closest("[data-wish]");
+
+            if(button){
+
+                toggleWish(
+                    Number(button.dataset.wish)
+                );
+
+            }
+
+        }
+    );
+
+    $("budgetFilter").addEventListener(
+        "change",updateProducts
+    );
+
+    $("sortFilter").addEventListener(
+        "change",updateProducts
+    );
+
+    $("wishlistFilter").addEventListener(
+        "click",()=>{
+
+            onlyWishlist = !onlyWishlist;
+
+            updateProducts();
+
+        }
+    );
+
+    window.showAll = function(){
+
+        $("searchInput").value = "";
+
+        $("budgetFilter").value = "0";
+
+        $("sortFilter").value = "default";
+
+        onlyWishlist = false;
+
+        updateProducts();
+
+    };
+
+    window.renderProducts = function(){
+        updateProducts();
+    };
+
+    $("resetFilter").addEventListener(
+        "click",window.showAll
+    );
+
+    $("searchInput").addEventListener(
+        "input",updateProducts
+    );
+
+    $("backTop").addEventListener(
+        "click",()=>{
+
+            window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+
+        }
+    );
+
+    window.addEventListener("scroll",()=>{
+
+        $("backTop").hidden =
+            window.scrollY<450;
+
+    },{passive:true});
+
+    updateProducts();
+
+})();
+</script>
 </body>
 </html>
