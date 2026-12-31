@@ -2245,5 +2245,1076 @@ document.addEventListener("error",e=>{
 },true);
 
 </script>
+
+<style>
+
+/* =====================================
+   ABC TRAVEL · PREMIUM JOURNEY
+===================================== */
+
+:root{
+ --blue:#2455F5;
+ --navy:#101C38;
+ --mint:#00D2BC;
+ --coral:#FF735C;
+ --purple:#906BFF;
+ --premium:#FFDA63;
+}
+
+body{
+ background:#fff;
+ color:var(--navy);
+}
+
+.top{
+ display:none;
+}
+
+/* 투명 헤더 */
+
+header{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ background:transparent;
+ border:none;
+ backdrop-filter:none;
+ transition:background .4s,box-shadow .4s;
+}
+
+header.scrolled{
+ background:rgba(255,255,255,.96);
+ backdrop-filter:blur(22px);
+ box-shadow:0 8px 30px #102B4A0D;
+}
+
+.navbar{
+ width:min(1440px,88%);
+ min-height:90px;
+ border-bottom:1px solid #ffffff30;
+}
+
+.logo{
+ color:white;
+ font-size:30px;
+ font-weight:900;
+}
+
+.logo small{
+ color:#fff;
+ font-size:15px;
+ letter-spacing:3px;
+}
+
+.logo-icon{
+ background:white;
+ color:#2455F5;
+ width:44px;
+ height:44px;
+ transform:rotate(-8deg);
+ box-shadow:0 6px 20px #0001;
+}
+
+nav{
+ gap:35px;
+}
+
+nav a,nav button{
+ color:white;
+ font-weight:600;
+ font-size:15px;
+ text-shadow:0 1px 4px #0004;
+}
+
+nav a:hover,nav button:hover{
+ color:#FFDA63;
+}
+
+.nav-book{
+ background:#ffffff22;
+ border:1px solid #ffffff66;
+ backdrop-filter:blur(14px);
+ color:white;
+}
+
+header.scrolled .logo{
+ color:#2455F5;
+}
+
+header.scrolled .logo-icon{
+ background:linear-gradient(
+  135deg,#2455F5,#00BFAF
+ );
+ color:white;
+}
+
+header.scrolled .logo small{
+ color:#008F89;
+}
+
+header.scrolled nav a,
+header.scrolled nav button{
+ color:#152746;
+ text-shadow:none;
+}
+
+header.scrolled .nav-book{
+ background:#EDF3FF;
+ color:#2455F5;
+}
+
+/* 풀스크린 여행 배너 */
+
+.hero{
+ height:95svh;
+ min-height:730px;
+ max-height:1050px;
+ background:#164C85;
+}
+
+#heroPhoto{
+ background-position:center;
+ filter:saturate(1.18) contrast(1.03);
+}
+
+#heroPhoto.motion{
+ animation:cinema 10s ease-out forwards;
+}
+
+@keyframes cinema{
+ from{
+  transform:scale(1.02);
+ }
+ to{
+  transform:scale(1.105);
+ }
+}
+
+.hero::before{
+ background:
+ linear-gradient(
+  90deg,
+  rgba(5,22,56,.79) 0%,
+  rgba(5,35,75,.37) 48%,
+  rgba(5,35,75,.05) 100%
+ ),
+ linear-gradient(
+  180deg,
+  rgba(6,24,50,.48),
+  transparent 28%
+ );
+}
+
+.hero::after{
+ background:linear-gradient(
+  transparent 65%,
+  rgba(6,27,55,.55)
+ );
+}
+
+.hero-content{
+ width:min(1440px,88%);
+ position:relative;
+ z-index:2;
+ padding-bottom:15px;
+}
+
+.hero-label{
+ background:transparent;
+ border:none;
+ padding:0;
+ border-radius:0;
+ font-size:13px;
+ font-weight:700;
+ letter-spacing:4px;
+ color:white;
+ backdrop-filter:none;
+}
+
+.hero-label::before{
+ content:"";
+ width:42px;
+ height:2px;
+ margin-right:16px;
+ background:var(--premium);
+}
+
+.hero h1{
+ font-size:clamp(56px,5.3vw,91px);
+ line-height:1.19;
+ letter-spacing:-4px;
+ font-weight:850;
+ margin:27px 0;
+ max-width:66%;
+}
+
+#highlight{
+ color:var(--premium);
+}
+
+#heroText{
+ color:#f6fbff;
+ margin-bottom:35px;
+ font-size:20px;
+ line-height:1.7;
+ font-weight:400;
+}
+
+.hero-content.enter h1{
+ animation:rise .8s ease both;
+}
+
+.hero-content.enter #heroText{
+ animation:rise .8s .12s ease both;
+}
+
+.hero-content.enter .hero-label{
+ animation:rise .6s ease both;
+}
+
+@keyframes rise{
+ from{
+  opacity:0;
+  transform:translateY(25px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+.primary{
+ border-radius:50px;
+ background:#fff;
+ color:#17355B;
+ font-size:16px;
+ font-weight:750;
+ padding:19px 31px;
+ box-shadow:0 8px 25px #0001;
+}
+
+.primary:hover{
+ background:#FFDA63;
+ transform:translateY(-4px);
+}
+
+.secondary{
+ background:#ffffff16;
+ border:1px solid #ffffff88;
+ color:white;
+ border-radius:50px;
+ padding:19px 28px;
+ font-size:16px;
+}
+
+.secondary:hover{
+ background:#ffffffed;
+ color:#17355B;
+}
+
+.flight{
+ width:30%;
+ right:9%;
+ top:16%;
+ opacity:.75;
+}
+
+/* 다음 여행지 미리보기 */
+
+.next-trips{
+ position:absolute;
+ right:6%;
+ bottom:23%;
+ display:flex;
+ align-items:flex-end;
+ gap:17px;
+ z-index:4;
+}
+
+.next-card{
+ width:clamp(130px,11vw,183px);
+ height:235px;
+ position:relative;
+ border-radius:23px;
+ overflow:hidden;
+ background:#29618E;
+ border:1px solid #ffffff70;
+ box-shadow:0 20px 45px #00153F35;
+ transition:.5s;
+ text-align:left;
+}
+
+.next-card:nth-child(2){
+ height:195px;
+}
+
+.next-card img{
+ height:100%;
+ transition:.7s;
+}
+
+.next-card:hover{
+ transform:translateY(-12px);
+}
+
+.next-card:hover img{
+ transform:scale(1.12);
+}
+
+.next-card::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(
+  transparent 28%,#071D43D9
+ );
+}
+
+.next-info{
+ position:absolute;
+ bottom:17px;
+ left:15px;
+ right:8px;
+ z-index:2;
+ color:white;
+}
+
+.next-info small{
+ display:block;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-bottom:5px;
+}
+
+.next-info strong{
+ font-size:22px;
+ font-weight:750;
+}
+
+.next-arrow{
+ position:absolute;
+ top:13px;
+ right:13px;
+ width:31px;
+ height:31px;
+ border-radius:50%;
+ background:#ffffff36;
+ color:white;
+ backdrop-filter:blur(10px);
+ display:grid;
+ place-items:center;
+ font-size:17px;
+ z-index:3;
+}
+
+.slider-controls{
+ right:6%;
+ bottom:15%;
+ z-index:5;
+}
+
+.slider-controls button{
+ border-color:#ffffff70;
+ background:#ffffff18;
+}
+
+#slideNumber{
+ font-weight:700;
+}
+
+.travel-progress{
+ height:3px;
+ width:90px;
+ background:#ffffff40;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+.travel-progress span{
+ display:block;
+ width:0;
+ height:100%;
+ border-radius:10px;
+ background:#fff;
+ transition:width .55s ease;
+}
+
+/* 프리미엄 예약 검색창 */
+
+.search{
+ width:min(1180px,88%);
+ margin:-60px auto 0;
+ padding:28px 30px;
+ border-radius:24px;
+ background:#fffffffa;
+ box-shadow:
+  0 24px 65px #0D377A1A,
+  0 6px 18px #0D377A08;
+ border:1px solid #EAF0FA;
+}
+
+.field{
+ padding:6px 19px;
+}
+
+.field label{
+ color:#54708E;
+ font-size:13px;
+ font-weight:600;
+}
+
+.field input,.field select{
+ font-size:17px;
+ font-weight:650;
+ color:#152746;
+}
+
+.search-btn{
+ background:linear-gradient(
+  120deg,#2353F5,#008DCC
+ );
+ border-radius:16px;
+ font-size:16px;
+ box-shadow:0 10px 23px #2455F530;
+}
+
+.search-btn:hover{
+ transform:translateY(-4px);
+ box-shadow:0 15px 30px #2455F540;
+}
+
+/* 여행지 컬렉션 */
+
+.section{
+ padding:110px 0;
+}
+
+.eyebrow{
+ color:#2455F5;
+ letter-spacing:3.5px;
+ font-size:12px;
+}
+
+.heading h2{
+ font-size:clamp(32px,3.2vw,48px);
+ letter-spacing:-2px;
+}
+
+.accent{
+ background:linear-gradient(
+  110deg,#2455F5,#009C9A
+ );
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.destinations{
+ gap:19px;
+}
+
+.destination{
+ border-radius:25px;
+ aspect-ratio:3/4.3;
+ box-shadow:0 12px 32px #153B6B18;
+ transition:.5s;
+}
+
+.destination:nth-child(even){
+ transform:translateY(25px);
+}
+
+.destination:hover{
+ transform:translateY(-8px);
+ box-shadow:0 20px 50px #153B6B2C;
+}
+
+.destination:nth-child(even):hover{
+ transform:translateY(15px);
+}
+
+.destination img{
+ filter:saturate(1.13);
+}
+
+.dest-text h3{
+ font-size:28px;
+}
+
+.dest-text small{
+ letter-spacing:3px;
+}
+
+.dest-text p{
+ font-size:14px;
+}
+
+.fun{
+ padding-top:25px;
+ padding-bottom:110px;
+}
+
+.fun-card{
+ border-radius:28px;
+ padding:48px;
+}
+
+.fun-card:first-child{
+ background:linear-gradient(
+  125deg,#E3F1FF,#CBF8F2
+ );
+}
+
+.fun-card:last-child{
+ background:linear-gradient(
+  125deg,#EEE7FF,#FFE0EA
+ );
+}
+
+.fun-card strong{
+ letter-spacing:2px;
+ font-size:12px;
+}
+
+.fun-card h3{
+ font-size:28px;
+}
+
+.fun-icon{
+ font-size:90px;
+}
+
+/* 고급 상품 컬렉션 */
+
+.packages{
+ background:
+ radial-gradient(
+  ellipse at 10% 10%,
+  #E0F5FF,
+  transparent 45%
+ ),
+ radial-gradient(
+  ellipse at 95% 80%,
+  #EEE6FF,
+  transparent 50%
+ ),
+ #F7F9FF;
+}
+
+.card{
+ border-radius:25px;
+ border:1px solid #ffffff;
+ box-shadow:0 10px 25px #123A7610;
+}
+
+.card:hover{
+ transform:translateY(-10px);
+ box-shadow:0 24px 50px #123A7620;
+}
+
+.card-photo{
+ height:260px;
+}
+
+.card-photo img{
+ filter:saturate(1.12);
+}
+
+.tag{
+ padding:9px 15px;
+ font-size:12px;
+ letter-spacing:.2px;
+}
+
+.card-body{
+ padding:27px;
+}
+
+.card h3{
+ font-size:23px;
+}
+
+.price{
+ font-size:27px;
+ color:#14294B;
+}
+
+.detail{
+ border-radius:13px;
+ transition:.3s;
+}
+
+.detail:hover{
+ background:linear-gradient(
+  110deg,#2455F5,#008FBC
+ );
+}
+
+.filters select,
+.filters button{
+ border-radius:30px;
+ padding:13px 21px;
+}
+
+.filters .selected{
+ background:#2455F5;
+ color:white;
+}
+
+/* 하단 감성 비주얼 */
+
+.promo{
+ padding:155px 20px;
+ background:
+ linear-gradient(
+  110deg,
+  rgba(20,47,117,.68),
+  rgba(0,122,131,.48)
+ ),
+ url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1800&q=90")
+ center/cover;
+}
+
+.promo h2{
+ font-size:clamp(35px,4vw,64px);
+ font-weight:800;
+}
+
+.promo .primary{
+ background:#FFDA63;
+}
+
+footer{
+ background:linear-gradient(
+  120deg,#101C38,#112F52
+ );
+ padding:70px 6%;
+}
+
+/* 스크롤 등장 효과 */
+
+.premium-reveal{
+ opacity:0;
+ transform:translateY(32px);
+ transition:opacity .75s,transform .75s;
+}
+
+.premium-reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* 노트북 및 태블릿 */
+
+@media(max-width:1150px){
+
+ .hero h1{
+  font-size:55px;
+ }
+
+ .next-card{
+  width:130px;
+  height:190px;
+ }
+
+ .next-card:nth-child(2){
+  height:165px;
+ }
+
+ nav{
+  gap:19px;
+ }
+}
+
+@media(max-width:950px){
+
+ .navbar{
+  width:92%;
+ }
+
+ .hero{
+  min-height:680px;
+ }
+
+ .hero-content{
+  padding-top:70px;
+ }
+
+ .hero h1{
+  max-width:100%;
+ }
+
+ .next-trips{
+  display:none;
+ }
+
+ .flight{
+  top:23%;
+ }
+
+ .slider-controls{
+  bottom:13%;
+ }
+
+ .search{
+  width:92%;
+  padding:20px;
+ }
+
+ .destination:nth-child(even){
+  transform:none;
+ }
+
+ .fun-card{
+  padding:30px;
+ }
+
+ .fun-icon{
+  font-size:52px;
+ }
+
+ .section{
+  padding:80px 0;
+ }
+}
+
+/* 모바일 최적화 */
+
+@media(max-width:600px){
+
+ .navbar{
+  min-height:auto;
+  padding:13px 0;
+  gap:13px;
+ }
+
+ .logo{
+  font-size:23px;
+ }
+
+ .logo-icon{
+  width:34px;
+  height:34px;
+  font-size:20px;
+ }
+
+ nav{
+  font-size:13px;
+  gap:20px;
+ }
+
+ nav a,nav button{
+  font-size:13px;
+ }
+
+ .nav-book{
+  padding:9px 13px;
+ }
+
+ .hero{
+  height:85svh;
+  min-height:630px;
+ }
+
+ .hero-content{
+  width:90%;
+  padding-top:45px;
+  padding-bottom:15px;
+ }
+
+ .hero h1{
+  font-size:clamp(36px,9vw,49px);
+  line-height:1.24;
+  letter-spacing:-2px;
+ }
+
+ .hero-label{
+  font-size:10px;
+  letter-spacing:2px;
+ }
+
+ .hero-label::before{
+  width:25px;
+  margin-right:10px;
+ }
+
+ #heroText{
+  font-size:16px;
+ }
+
+ .flight{
+  top:24%;
+  width:42%;
+  right:5%;
+ }
+
+ .primary,.secondary{
+  font-size:13px;
+  padding:15px 17px;
+ }
+
+ .slider-controls{
+  left:5%;
+  right:auto;
+  bottom:85px;
+  gap:9px;
+ }
+
+ .slider-controls button{
+  width:34px;
+  height:34px;
+ }
+
+ .travel-progress{
+  width:58px;
+ }
+
+ .search{
+  margin-top:-45px;
+  padding:18px 10px;
+  width:94%;
+  border-radius:20px;
+ }
+
+ .field{
+  padding:5px;
+ }
+
+ .field input,.field select{
+  font-size:14px;
+ }
+
+ .search-btn{
+  padding:15px;
+ }
+
+ .heading h2{
+  font-size:29px;
+ }
+
+ .destinations{
+  gap:13px;
+ }
+
+ .destination{
+  border-radius:18px;
+ }
+
+ .dest-text h3{
+  font-size:22px;
+ }
+
+ .dest-text p{
+  font-size:12px;
+ }
+
+ .fun-card{
+  padding:28px;
+ }
+
+ .fun-card h3{
+  font-size:23px;
+ }
+
+ .section{
+  padding:65px 0;
+ }
+
+ .fun{
+  padding-top:0;
+  padding-bottom:65px;
+ }
+
+ .card-photo{
+  height:225px;
+ }
+
+ .card-body{
+  padding:22px;
+ }
+
+ .promo{
+  padding:95px 20px;
+ }
+
+ .filters select,.filters button{
+  padding:12px 8px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ .premium-reveal{
+  opacity:1;
+  transform:none;
+ }
+}
+
+</style>
+
+<script>
+(function(){
+
+ const hero=document.querySelector(".hero");
+
+ const header=document.querySelector("header");
+
+ const heroContent=
+  document.querySelector(".hero-content");
+
+ const controls=
+  document.querySelector(".slider-controls");
+
+ slides.push({
+
+  id:5,
+
+  title:"잠시 멈춰도,",
+
+  highlight:"괜찮은 여행.",
+
+  text:"따뜻한 햇살 아래 나를 위한 방콕의 휴식",
+
+  color:"#8DF1D5"
+
+ });
+
+ slides[0].title="세상은 넓고,";
+
+ slides[0].highlight="설렘은 끝이 없다.";
+
+ slides[0].text="당신의 다음 여행은 어디인가요?";
+
+ slides[0].color="#FFDA63";
+
+ hero.insertAdjacentHTML(
+  "beforeend",
+  '<div class="next-trips" id="nextTrips"></div>'
+ );
+
+ controls.insertAdjacentHTML(
+  "afterbegin",
+  '<div class="travel-progress"><span id="premiumProgress"></span></div>'
+ );
+
+ function updatePreview(){
+
+  const nextTrips=
+   document.getElementById("nextTrips");
+
+  nextTrips.innerHTML=[1,2].map(offset=>{
+
+   const index=(current+offset)%slides.length;
+
+   const p=products[slides[index].id];
+
+   return `
+
+    <button
+    class="next-card"
+    onclick="showSlide(${index})"
+    aria-label="${p.city} 여행 배너 보기">
+
+     <img
+     src="${p.image}"
+     alt="${p.city}">
+
+     <span class="next-arrow">↗</span>
+
+     <span class="next-info">
+
+      <small>${p.en}</small>
+
+      <strong>${p.city}</strong>
+
+     </span>
+
+    </button>
+
+   `;
+
+  }).join("");
+
+  document.getElementById(
+   "premiumProgress"
+  ).style.width=
+   ((current+1)/slides.length*100)+"%";
+
+  heroContent.classList.remove("enter");
+
+  void heroContent.offsetWidth;
+
+  heroContent.classList.add("enter");
+
+ }
+
+ const previousShowSlide=window.showSlide;
+
+ window.showSlide=function(index){
+
+  previousShowSlide(index);
+
+  updatePreview();
+
+ };
+
+ window.showSlide(0);
+
+ function updateHeader(){
+
+  header.classList.toggle(
+   "scrolled",
+   window.scrollY>55
+  );
+
+ }
+
+ window.addEventListener(
+  "scroll",
+  updateHeader,
+  {passive:true}
+ );
+
+ updateHeader();
+
+ const reduced=window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+ ).matches;
+
+ if("IntersectionObserver" in window&&!reduced){
+
+  const observer=new IntersectionObserver(
+   entries=>{
+
+    entries.forEach(entry=>{
+
+     if(entry.isIntersecting){
+
+      entry.target.classList.add("visible");
+
+      observer.unobserve(entry.target);
+
+     }
+
+    });
+
+   },
+   {threshold:.08}
+  );
+
+  document.querySelectorAll(
+   ".heading,.fun-card,.promo,.faq details"
+  ).forEach(element=>{
+
+   element.classList.add("premium-reveal");
+
+   observer.observe(element);
+
+  });
+
+ }
+
+})();
+</script>
 </body>
 </html>
