@@ -2989,5 +2989,819 @@ window.addEventListener("scroll",()=>{
 },{passive:true});
 
 </script>
+
+<style>
+
+/* ABC TRAVEL - CINEMATIC EDITION */
+
+.opening{
+ background:#FAFBFF;
+ padding-bottom:45px;
+ overflow:hidden;
+}
+
+.opening::before{
+ display:none;
+}
+
+/* 상단 메뉴 */
+
+header{
+ background:#fff;
+ position:relative;
+ z-index:20;
+}
+
+.navbar{
+ width:min(1400px,88%);
+ min-height:85px;
+ border-bottom:none;
+}
+
+.logo{
+ font-family:"Playfair Display",serif;
+ font-weight:800;
+ font-size:31px;
+ color:#142843;
+}
+
+.logo svg{
+ color:#183F8F;
+}
+
+nav a,nav button{
+ font-family:Pretendard,sans-serif;
+ font-size:16px;
+ font-weight:600;
+ color:#233850;
+}
+
+.book-top{
+ border:1px solid #263D5C;
+ color:#19324E;
+}
+
+.book-top:hover{
+ color:white;
+ background:#172F50;
+}
+
+/* 전체 화면 여행 사진 */
+
+.hero{
+ width:100%;
+ max-width:none;
+ min-height:620px;
+ height:78vh;
+ max-height:850px;
+ display:flex;
+ align-items:center;
+ overflow:hidden;
+ position:relative;
+ padding:0;
+ isolation:isolate;
+ background:#265A7E;
+}
+
+.visual{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ max-height:none;
+ margin:0;
+ z-index:0;
+ pointer-events:none;
+}
+
+.arch{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ border-radius:0;
+ box-shadow:none;
+ overflow:hidden;
+ background:#285B81;
+}
+
+.arch img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center;
+ filter:brightness(1.05) saturate(1.13);
+}
+
+.arch::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+ linear-gradient(
+  90deg,
+  rgba(6,23,45,.68) 0%,
+  rgba(10,35,57,.43) 35%,
+  rgba(12,42,67,.15) 68%,
+  rgba(5,30,50,.06) 100%
+ ),
+ linear-gradient(
+  0deg,
+  rgba(5,30,60,.24),
+  transparent 45%
+ );
+}
+
+.arch img.animate{
+ animation:travelZoom 8.5s ease-out forwards;
+}
+
+@keyframes travelZoom{
+ 0%{
+  opacity:.65;
+  transform:scale(1.01);
+ }
+ 15%{
+  opacity:1;
+ }
+ 100%{
+  opacity:1;
+  transform:scale(1.08);
+ }
+}
+
+/* 기존 엽서 제거 */
+
+.postcard,
+.signature{
+ display:none;
+}
+
+/* 비행기 애니메이션 유지 */
+
+.flight{
+ display:block;
+ position:absolute;
+ top:12%;
+ right:8%;
+ width:31%;
+ max-width:490px;
+ z-index:3;
+ opacity:.9;
+ overflow:visible;
+}
+
+.flight>path{
+ stroke:white;
+ stroke-width:1.4;
+ stroke-dasharray:5 6;
+ opacity:.9;
+}
+
+.airplane path{
+ fill:white;
+}
+
+.airplane{
+ filter:drop-shadow(0 3px 4px #17385650);
+ animation-duration:11s;
+}
+
+/* 메인 제목 */
+
+.hero-copy{
+ position:relative;
+ z-index:5;
+ width:min(1320px,80%);
+ margin:0 auto;
+ padding:0 0 45px;
+ color:white;
+}
+
+.region{
+ color:var(--hero-accent,#FFDB93);
+ font-family:Pretendard,sans-serif;
+ font-size:14px;
+ letter-spacing:4px;
+ font-weight:650;
+}
+
+.region::before{
+ width:50px;
+ height:2px;
+ background:var(--hero-accent,#FFDB93);
+}
+
+.hero h1{
+ color:white;
+ font-family:"Playfair Display",Georgia,serif;
+ font-size:clamp(60px,7.1vw,115px);
+ font-weight:600;
+ line-height:1.15;
+ letter-spacing:-2.8px;
+ margin:22px 0 25px;
+ text-shadow:0 5px 25px #0002;
+}
+
+#heroTitle{
+ color:white!important;
+}
+
+.hero h1 br,
+#heroHighlight{
+ display:none;
+}
+
+.hero-desc{
+ font-family:"Maru Buri",serif;
+ color:#FFFFFF;
+ font-size:22px;
+ font-weight:500;
+ letter-spacing:-.4px;
+ line-height:1.8;
+ margin-bottom:36px;
+ text-shadow:0 2px 8px #0005;
+}
+
+.hero-copy.text-enter h1{
+ animation:textUp .85s ease both;
+}
+
+.hero-copy.text-enter .region{
+ animation:textUp .65s ease both;
+}
+
+.hero-copy.text-enter .hero-desc{
+ animation:textUp .9s .1s ease both;
+}
+
+@keyframes textUp{
+ from{
+  transform:translateY(20px);
+  opacity:0;
+ }
+ to{
+  transform:translateY(0);
+  opacity:1;
+ }
+}
+
+/* 메인 버튼 */
+
+.hero-copy .primary{
+ background:#FFFFFF;
+ color:#173250;
+ font-size:16px;
+ font-weight:700;
+ padding:18px 32px;
+ border-radius:10px;
+ box-shadow:0 6px 20px #0001;
+}
+
+.hero-copy .primary:hover{
+ background:var(--hero-accent,#FFDB93);
+ color:#132D46;
+}
+
+.hero-more{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ background:#FFFFFF19;
+ backdrop-filter:blur(12px);
+ color:white;
+ border:1px solid #FFFFFFB3;
+ padding:18px 30px;
+ margin-left:12px;
+ border-radius:10px;
+ font-weight:600;
+ font-size:16px;
+}
+
+.hero-more:hover{
+ background:white;
+ color:#193B58;
+}
+
+/* 슬라이드 제어 */
+
+.controls{
+ margin-top:45px;
+ color:white;
+ gap:15px;
+}
+
+.controls button{
+ color:white;
+ height:40px;
+ min-width:40px;
+ background:#ffffff19;
+ border:1px solid #ffffff70;
+ border-radius:50%;
+ font-size:20px;
+ backdrop-filter:blur(10px);
+}
+
+.controls button:hover{
+ color:#174B81;
+ background:white;
+}
+
+.progress{
+ width:115px;
+ height:3px;
+ background:#FFFFFF55;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+#progress{
+ background:var(--hero-accent,#FFDB93);
+ border-radius:10px;
+}
+
+#counter{
+ color:white;
+ font-family:"Playfair Display",serif;
+ font-size:18px;
+}
+
+#pause{
+ font-size:15px;
+}
+
+/* 하단 슬라이드 표시 */
+
+.slide-dots{
+ position:absolute;
+ z-index:8;
+ left:50%;
+ bottom:91px;
+ transform:translateX(-50%);
+ display:flex;
+ gap:10px;
+ align-items:center;
+}
+
+.slide-dots button{
+ height:9px;
+ width:9px;
+ border-radius:50%;
+ background:#ffffff80;
+ transition:.35s;
+}
+
+.slide-dots button.active{
+ width:32px;
+ border-radius:15px;
+ background:white;
+}
+
+/* 검색 영역 */
+
+.search{
+ margin:-58px auto 0;
+ position:relative;
+ z-index:9;
+ width:min(1200px,88%);
+ background:#FFFFFFFC;
+ border:1px solid #FFFFFF;
+ border-radius:24px;
+ padding:29px 31px;
+ box-shadow:
+  0 25px 65px #19457220,
+  0 3px 12px #27476D08;
+}
+
+.field{
+ border-color:#DCE5EE;
+}
+
+.field svg{
+ stroke:#2459A8;
+}
+
+.field label{
+ color:#203957;
+}
+
+.search-btn{
+ background:linear-gradient(
+  115deg,#1746A7,#177CAE
+ );
+ border-radius:13px;
+ padding:20px 35px;
+ box-shadow:0 10px 25px #1762BB23;
+}
+
+/* 하단 파스텔 느낌 유지 */
+
+main{
+ background:
+ radial-gradient(
+  ellipse at 0% 12%,
+  #E7F5FF,
+  transparent 31%
+ ),
+ radial-gradient(
+  ellipse at 100% 18%,
+  #F9EEFF,
+  transparent 32%
+ ),
+ #FFFFFF;
+}
+
+.heading h2{
+ font-family:"Maru Buri",serif;
+ font-weight:600;
+ color:#172E49;
+}
+
+.english{
+ font-family:"Playfair Display",serif;
+ color:#2658A1;
+}
+
+.destination{
+ box-shadow:0 15px 32px #24508315;
+}
+
+.destination img{
+ filter:saturate(1.12) brightness(1.05);
+}
+
+.packages{
+ background:
+ radial-gradient(
+  circle at 10% 10%,
+  #E1F5FF,
+  transparent 42%
+ ),
+ radial-gradient(
+  circle at 90% 90%,
+  #F4E5FF,
+  transparent 42%
+ ),
+ #F8FAFF;
+}
+
+.ex-card:first-child{
+ background:linear-gradient(
+  115deg,#E2F2FF,#CEFAEF
+ );
+}
+
+.ex-card:last-child{
+ background:linear-gradient(
+  115deg,#F1E8FF,#FFE5EC
+ );
+}
+
+footer{
+ background:#10233C;
+ padding:65px 6%;
+}
+
+footer strong{
+ font-family:"Playfair Display",serif;
+ font-size:30px;
+ color:white;
+}
+
+/* 태블릿 */
+
+@media(max-width:1100px){
+
+ .hero{
+  min-height:570px;
+  height:70vh;
+ }
+
+ .hero-copy{
+  width:86%;
+ }
+
+ .hero h1{
+  font-size:clamp(54px,7vw,80px);
+ }
+
+ .flight{
+  width:32%;
+ }
+
+ .search{
+  width:92%;
+ }
+}
+
+/* 모바일 */
+
+@media(max-width:720px){
+
+ .navbar{
+  width:90%;
+  min-height:auto;
+ }
+
+ .logo{
+  font-size:22px;
+ }
+
+ nav a,nav button{
+  font-size:14px;
+ }
+
+ .hero{
+  display:flex;
+  flex-direction:row;
+  height:72svh;
+  min-height:540px;
+  padding:0;
+ }
+
+ .visual{
+  position:absolute;
+  width:100%;
+  height:100%;
+  max-height:none;
+  margin:0;
+ }
+
+ .arch{
+  inset:0;
+  border-radius:0;
+ }
+
+ .arch::after{
+  background:linear-gradient(
+   90deg,
+   rgba(7,28,53,.64),
+   rgba(12,46,68,.24)
+  );
+ }
+
+ .hero-copy{
+  width:88%;
+  padding-bottom:35px;
+ }
+
+ .region{
+  font-size:10px;
+  letter-spacing:2px;
+ }
+
+ .region::before{
+  width:28px;
+ }
+
+ .hero h1{
+  font-size:clamp(43px,11vw,63px);
+  letter-spacing:-1.5px;
+  margin:20px 0;
+ }
+
+ .hero-desc{
+  font-size:16px;
+  margin-bottom:26px;
+ }
+
+ .hero-copy .primary,
+ .hero-more{
+  padding:14px 17px;
+  font-size:13px;
+ }
+
+ .hero-more{
+  margin-left:5px;
+ }
+
+ .flight{
+  top:5%;
+  right:5%;
+  width:42%;
+ }
+
+ .controls{
+  margin-top:30px;
+  gap:9px;
+ }
+
+ .controls button{
+  width:33px;
+  min-width:33px;
+  height:33px;
+ }
+
+ .progress{
+  width:65px;
+ }
+
+ .slide-dots{
+  bottom:65px;
+ }
+
+ .search{
+  margin-top:-36px;
+  width:94%;
+  padding:17px 12px;
+ }
+
+ .search-btn{
+  font-size:14px;
+  padding:15px 10px;
+ }
+
+ .opening{
+  padding-bottom:25px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+ *{
+  animation:none!important;
+  transition:none!important;
+ }
+}
+
+</style>
+
+<script>
+
+(function(){
+
+/* 새로운 나라별 배너 */
+
+slides.splice(0,slides.length,
+
+ {
+  id:2,
+  region:"AUSTRALIA · SYDNEY",
+  title:"Amazing Sydney",
+  highlight:"",
+  desc:"푸른 바다와 아름다운 도시의 만남",
+  color:"#FFDC96"
+ },
+
+ {
+  id:0,
+  region:"FRANCE · PARIS",
+  title:"Romantic Paris",
+  highlight:"",
+  desc:"에펠탑 아래, 낭만이 머무는 순간",
+  color:"#FFC0D6"
+ },
+
+ {
+  id:6,
+  region:"ITALY · AMALFI",
+  title:"Summer in Amalfi",
+  highlight:"",
+  desc:"레몬 향이 번지는 골목, 그 끝에 펼쳐진 지중해",
+  color:"#FFE583"
+ },
+
+ {
+  id:1,
+  region:"JAPAN · TOKYO",
+  title:"Discover Tokyo",
+  highlight:"",
+  desc:"도시의 불빛 사이로 만나는 새로운 설렘",
+  color:"#FFD1E4"
+ },
+
+ {
+  id:4,
+  region:"USA · NEW YORK",
+  title:"Dreaming New York",
+  highlight:"",
+  desc:"한 번쯤 꿈꾸던 영화 속 도시를 걷다",
+  color:"#DCC4FF"
+ },
+
+ {
+  id:5,
+  region:"THAILAND · BANGKOK",
+  title:"Beautiful Bangkok",
+  highlight:"",
+  desc:"따뜻한 햇살 아래 나를 위한 달콤한 휴식",
+  color:"#90F3D7"
+ },
+
+ {
+  id:3,
+  region:"ITALY · ROME",
+  title:"Timeless Rome",
+  highlight:"",
+  desc:"시간이 멈춘 듯한 아름다운 로마의 풍경",
+  color:"#FFBD91"
+ }
+
+);
+
+/* 전체 슬라이드 개수 변경 */
+
+const totalLabel=document.querySelector(
+ ".controls .progress + span"
+);
+
+if(totalLabel){
+
+ totalLabel.textContent=
+  String(slides.length).padStart(2,"0");
+
+}
+
+/* 추가 버튼 */
+
+const mainButton=document.querySelector(
+ ".hero-copy .primary"
+);
+
+mainButton.innerHTML="일정 보기　↗";
+
+mainButton.insertAdjacentHTML(
+
+ "afterend",
+
+ `<button class="hero-more"
+ onclick="resetFilters();document.getElementById('packages').scrollIntoView()">
+  상품 둘러보기
+ </button>`
+
+);
+
+/* 슬라이드 점 추가 */
+
+const hero=document.querySelector(".hero");
+
+const dots=document.createElement("div");
+
+dots.className="slide-dots";
+
+hero.appendChild(dots);
+
+/* 기존 슬라이드 기능 유지 */
+
+const originalShowSlide=window.showSlide;
+
+window.showSlide=function(index){
+
+ originalShowSlide(index);
+
+ const slide=slides[current];
+
+ document.documentElement.style.setProperty(
+  "--hero-accent",slide.color
+ );
+
+ const copy=document.querySelector(".hero-copy");
+
+ copy.classList.remove("text-enter");
+
+ void copy.offsetWidth;
+
+ copy.classList.add("text-enter");
+
+ dots.innerHTML=slides.map((item,i)=>`
+
+  <button
+  class="${i===current?"active":""}"
+  onclick="showSlide(${i})"
+  aria-label="${item.title} 여행 배너">
+  </button>
+
+ `).join("");
+
+};
+
+window.showSlide(0);
+
+/* 포트폴리오 문구 제거 */
+
+document.querySelectorAll("footer p").forEach(p=>{
+
+ if(
+  p.textContent.includes("Travel Design Portfolio")
+  ||
+  p.textContent.includes("웹 디자인 실습을 위한")
+ ){
+
+  p.remove();
+
+ }
+
+});
+
+/* 푸터 브랜드 문구 */
+
+const footer=document.querySelector("footer strong");
+
+if(footer){
+ footer.textContent="ABC TRAVEL";
+}
+
+})();
+</script>
 </body>
 </html>
